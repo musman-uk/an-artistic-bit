@@ -1,5 +1,5 @@
 import { AppState, FREEHAND_RESOLUTION } from './state.js';
-import { ThemeManager, PALETTES, THEME_TITLES, SOUVENIR_THEMES } from './themes.js';
+import { ThemeManager, PALETTES, THEME_TITLES, THEME_DEFAULT_PALETTES, SOUVENIR_THEMES } from './themes.js';
 import { SynthAudio } from './synth.js';
 import { DrawingTools } from './tools.js';
 import { PhysicsEngine } from './physics.js';
@@ -43,18 +43,8 @@ class AnArtisticBitApp {
         : ThemeManager.getPreferredStudioTheme();
       ThemeManager.applyTheme(targetTheme, this.state);
 
-      const presetMap = {
-        day: 'day',
-        night: 'night',
-        cyber: 'cyber',
-        pastel: 'pastel',
-        gbc: 'gbc',
-        tv: 'arcade',
-        psp: 'psp',
-        lenovo: 'office'
-      };
       const initialPalette = this.state.hasCustomTheme
-        ? (this.state.activePalette || presetMap[targetTheme] || 'night')
+        ? (this.state.activePalette || THEME_DEFAULT_PALETTES[targetTheme] || 'night')
         : targetTheme;
       this.loadPalettePreset(initialPalette, !this.state.hasCustomTheme, false);
       if (this.state.hasCustomTheme) {
@@ -581,18 +571,7 @@ class AnArtisticBitApp {
   setTheme(themeKey) {
     this.state.hasCustomTheme = true;
     ThemeManager.applyTheme(themeKey, this.state);
-
-    const paletteByTheme = {
-      day: 'day',
-      night: 'night',
-      cyber: 'cyber',
-      pastel: 'pastel',
-      gbc: 'gbc',
-      tv: 'arcade',
-      psp: 'psp',
-      lenovo: 'office'
-    };
-    this.loadPalettePreset(paletteByTheme[themeKey] || 'night', true, false);
+    this.loadPalettePreset(THEME_DEFAULT_PALETTES[themeKey] || 'night', true, false);
 
     this.state.saveToStorage();
     this.setupActiveCanvas();
@@ -694,7 +673,13 @@ class AnArtisticBitApp {
   }
 
   loadPalettePreset(name, setDefaultColor = true, persist = true) {
-    const mappedName = name === 'monochrome' ? 'cyber' : name;
+    const legacyPaletteMap = {
+      midnight: 'night',
+      monochrome: 'cyber',
+      arcade: 'tv',
+      office: 'lenovo'
+    };
+    const mappedName = legacyPaletteMap[name] || name;
     const resolvedName = PALETTES[mappedName] ? mappedName : 'night';
     const colors = PALETTES[resolvedName];
     this.state.activePalette = resolvedName;
