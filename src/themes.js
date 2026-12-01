@@ -311,10 +311,13 @@ export class ThemeManager {
       if (el) el.classList.remove('hidden');
     });
 
-    // Keep dropdown selection synced in UI
-    const selectEl = document.getElementById('select-theme');
-    if (selectEl && selectEl.value !== themeKey) {
-      selectEl.value = themeKey;
+    // Keep custom theme dropdown label & active item synced in UI
+    const themeLabelEl = document.getElementById('select-theme-label');
+    if (themeLabelEl) {
+      themeLabelEl.textContent = THEME_TITLES[themeKey] || 'Night';
     }
+    document.querySelectorAll('#theme-menu [data-value]').forEach(btn => {
+      btn.classList.toggle('studio-chip-active', btn.dataset.value === themeKey);
+    });
   }
 }

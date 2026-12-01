@@ -26,7 +26,7 @@
 ### Content Model
 - Central state container (`state.js`) managing pixel grid matrices, sparse `localStorage` auto-save state, undo history stacks, and tool parameters  
 - Preset palette and theme registry (`themes.js`) mapping color swatches, dynamic SVG favicons, Souvenir Card styles, and display frame configurations  
-- Modular action log recording pixel coordinates, active effect mode, and timestamps for time-lapse replay  
+- Modular stroke action log recording drawn pixel coordinates, active mode context, and timestamps for time-lapse replay  
 
 ### Component & Render System
 - HTML5 Canvas 2D engine supporting real-time grid rendering across discrete resolutions (`16x16`, `32x32`, `48x48`) and `256x256` Freehand sketching mode with quadratic curve interpolation  

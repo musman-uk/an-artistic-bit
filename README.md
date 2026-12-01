@@ -11,6 +11,7 @@ A short summary of what each part of the project contains:
 - `.github/workflows/` – automated GitHub Actions workflow for building and deploying the site  
 - `src/app.js` – main application controller, rendering loop, event bindings, and UI coordination  
 - `src/exporter.js` – canvas export utilities for matrix JSON arrays, sprite PNGs, and souvenir card generation  
+- `src/favicon.svg` – default SVG studio emblem icon prior to runtime theme hydration  
 - `src/index.html` – main HTML entry file containing hardware shells, toolbars, and modal structures  
 - `src/physics.js` – granular physics reactor logic for sand gravity, chroma glitch, ember heat bleed, and wave ripples  
 - `src/state.js` – central state container managing pixel grid matrices, auto-save storage, tool configurations, and undo history  
@@ -20,6 +21,7 @@ A short summary of what each part of the project contains:
 - `src/tools.js` – drawing algorithms for pencil, smooth freehand curves, line, flood fill, eraser, and symmetry axes  
 - `.gitignore` – patterns specifying files and directories excluded from version control  
 - `package.json` – project dependencies, Parcel target settings, and build scripts  
+- `RECORD.md` – design style, development process, milestones, and release changelog  
 
 ---
 

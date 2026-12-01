@@ -5,6 +5,17 @@ import { DrawingTools } from './tools.js';
 import { PhysicsEngine } from './physics.js';
 import { Exporter } from './exporter.js';
 
+const PALETTE_TITLES = {
+  day: 'Daylight Paper',
+  night: 'Midnight Neon',
+  cyber: 'Cyber Matrix',
+  pastel: 'Pastel Chalk',
+  gbc: 'Game Boy Kiwi',
+  tv: 'Philips Silver',
+  psp: 'PSP Gloss',
+  lenovo: 'Lenovo Slate'
+};
+
 const FALLBACK_CURSORS = {
   pencil: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24'%3E%3Cpath d='M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z' fill='%23ffffff' stroke='%230f172a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 2 20, auto`,
   line: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24'%3E%3Cline x1='4' y1='4' x2='20' y2='20' stroke='%230f172a' stroke-width='5' stroke-linecap='round'/%3E%3Cline x1='4' y1='4' x2='20' y2='20' stroke='%23ffffff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") 11 11, crosshair`,
@@ -43,13 +54,9 @@ class AnArtisticBitApp {
         : ThemeManager.getPreferredStudioTheme();
       ThemeManager.applyTheme(targetTheme, this.state);
 
-      const initialPalette = this.state.hasCustomTheme
-        ? (this.state.activePalette || THEME_DEFAULT_PALETTES[targetTheme] || 'night')
-        : targetTheme;
-      this.loadPalettePreset(initialPalette, !this.state.hasCustomTheme, false);
-      if (this.state.hasCustomTheme) {
-        this.setColor(this.state.currentColor, false);
-      }
+      const initialPalette = this.state.activePalette || THEME_DEFAULT_PALETTES[targetTheme] || 'night';
+      this.loadPalettePreset(initialPalette, false, false);
+      this.setColor(this.state.currentColor, false);
       this.syncRestoredUI();
     }
 
@@ -126,6 +133,13 @@ class AnArtisticBitApp {
     const viewport = document.getElementById('hardware-viewport');
     if (viewport) {
       viewport.classList.toggle('crt-active', this.state.crtEnabled);
+    }
+
+    const crtIcon = document.getElementById('icon-crt');
+    if (crtIcon) {
+      crtIcon.className = this.state.crtEnabled
+        ? 'fa-solid fa-tv text-sky-500'
+        : 'fa-solid fa-tv text-sky-500 opacity-50';
     }
 
     const icon = document.getElementById('icon-audio');
@@ -208,8 +222,44 @@ class AnArtisticBitApp {
     }
   }
 
+  toggleDropdown(menuId, event) {
+    if (event) event.stopPropagation();
+    ['theme-menu', 'palette-menu'].forEach(id => {
+      const menu = document.getElementById(id);
+      const btn = document.getElementById(id === 'theme-menu' ? 'select-theme-btn' : 'select-preset-palette-btn');
+      if (!menu) return;
+      const isOpening = id === menuId && menu.classList.contains('hidden');
+      menu.classList.toggle('hidden', !isOpening);
+      if (btn) btn.setAttribute('aria-expanded', String(isOpening));
+    });
+  }
+
+  closeDropdowns() {
+    ['theme-menu', 'palette-menu'].forEach(id => {
+      document.getElementById(id)?.classList.add('hidden');
+    });
+    document.getElementById('select-theme-btn')?.setAttribute('aria-expanded', 'false');
+    document.getElementById('select-preset-palette-btn')?.setAttribute('aria-expanded', 'false');
+  }
+
+  selectThemeOption(themeKey) {
+    this.closeDropdowns();
+    this.setTheme(themeKey);
+  }
+
+  selectPaletteOption(paletteKey) {
+    this.closeDropdowns();
+    this.loadPalettePreset(paletteKey);
+  }
+
   setupEventListeners() {
     window.addEventListener('resize', () => this.resizeCanvas());
+
+    document.addEventListener('pointerdown', (e) => {
+      if (!e.target.closest('#theme-dropdown') && !e.target.closest('#palette-dropdown')) {
+        this.closeDropdowns();
+      }
+    });
 
     window.addEventListener('keydown', (e) => {
       const tag = e.target?.tagName;
@@ -219,6 +269,7 @@ class AnArtisticBitApp {
         e.preventDefault();
         this.undo();
       } else if (e.key === 'Escape') {
+        this.closeDropdowns();
         if (this.state.isReplaying) {
           this.stopReplay(true);
           return;
@@ -233,6 +284,7 @@ class AnArtisticBitApp {
     });
 
     const handlePointerDown = (e) => {
+      if (this.state.isReplaying) return;
       if (e.cancelable) e.preventDefault();
       this.state.isMouseDown = true;
       this.state.lastDrawCoord = null;
@@ -408,6 +460,7 @@ class AnArtisticBitApp {
   }
 
   undo() {
+    if (this.state.isReplaying) return;
     if (this.state.undo()) {
       this.updateGridResolutionUI();
       this.synth.playSound('paint', this.state.activeTheme, this.state.audioEnabled, 180);
@@ -415,6 +468,7 @@ class AnArtisticBitApp {
   }
 
   clearCanvas() {
+    if (this.state.isReplaying) return;
     this.state.clearGrid();
     this.synth.playSound('clear', this.state.activeTheme, this.state.audioEnabled);
   }
@@ -687,10 +741,13 @@ class AnArtisticBitApp {
     const container = document.getElementById('palette-swatches');
     container.innerHTML = '';
 
-    const selectPreset = document.getElementById('select-preset-palette');
-    if (selectPreset && selectPreset.value !== resolvedName) {
-      selectPreset.value = resolvedName;
+    const paletteLabel = document.getElementById('select-preset-palette-label');
+    if (paletteLabel) {
+      paletteLabel.textContent = PALETTE_TITLES[resolvedName] || 'Midnight Neon';
     }
+    document.querySelectorAll('#palette-menu [data-value]').forEach(btn => {
+      btn.classList.toggle('studio-chip-active', btn.dataset.value === resolvedName);
+    });
 
     colors.forEach(hex => {
       const btn = document.createElement('button');
@@ -727,6 +784,7 @@ class AnArtisticBitApp {
   }
 
   setGridSize(size) {
+    if (this.state.isReplaying) return;
     this.state.lastGridResolution = size;
     this.state.showGridlines = true;
     this.state.resizeGrid(size);
@@ -735,6 +793,7 @@ class AnArtisticBitApp {
   }
 
   toggleGridlines() {
+    if (this.state.isReplaying) return;
     this.state.showGridlines = !this.state.showGridlines;
 
     if (!this.state.showGridlines) {
@@ -754,8 +813,14 @@ class AnArtisticBitApp {
   toggleCRT() {
     this.state.crtEnabled = !this.state.crtEnabled;
     const viewport = document.getElementById('hardware-viewport');
-    if (this.state.crtEnabled) viewport.classList.add('crt-active');
-    else viewport.classList.remove('crt-active');
+    const crtIcon = document.getElementById('icon-crt');
+    if (this.state.crtEnabled) {
+      viewport.classList.add('crt-active');
+      if (crtIcon) crtIcon.className = 'fa-solid fa-tv text-sky-500';
+    } else {
+      viewport.classList.remove('crt-active');
+      if (crtIcon) crtIcon.className = 'fa-solid fa-tv text-sky-500 opacity-50';
+    }
     this.state.saveToStorage();
   }
 
@@ -864,7 +929,7 @@ class AnArtisticBitApp {
 
     document.querySelectorAll('#souvenir-card-container .souvenir-stat-value').forEach(val => {
       val.style.color = themeStyle.text;
-      val.className = `souvenir-stat-value ${themeStyle.modalValueClass}`;
+      val.className = `souvenir-stat-value ${themeStyle.modalValueClass}${val.id === 'souvenir-dominant' ? ' flex items-center space-x-1.5' : ''}`;
     });
 
     document.getElementById('souvenir-preview-img').src = this.canvas.toDataURL();

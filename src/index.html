@@ -56,19 +56,17 @@
               theme = resolvedTheme;
             }
 
-            var resolvedPalette = data.activePalette || resolvedTheme;
+            var resolvedPalette = data.activePalette || (hasCustom ? resolvedTheme : theme);
             if (resolvedPalette === 'midnight') resolvedPalette = 'night';
             if (resolvedPalette === 'monochrome') resolvedPalette = 'cyber';
             if (resolvedPalette === 'arcade') resolvedPalette = 'tv';
             if (resolvedPalette === 'office') resolvedPalette = 'lenovo';
 
-            var initialPalette = hasCustom
-              ? (resolvedPalette || presetMap[theme] || 'night')
-              : theme;
+            var initialPalette = resolvedPalette || presetMap[theme] || 'night';
             palette = palettes[initialPalette] ? initialPalette : 'night';
 
-            color = hasCustom
-              ? (typeof data.currentColor === 'string' && data.currentColor ? data.currentColor : '#6366f1')
+            color = (typeof data.currentColor === 'string' && data.currentColor)
+              ? data.currentColor
               : palettes[palette][0];
 
             if (['off', 'x', 'y', 'quad'].indexOf(data.symmetryMode) !== -1) {
@@ -159,18 +157,23 @@
 
     <!-- Controls: Full-Width Theme on Phones, Utility Buttons Below Theme -->
     <div class="w-full lg:w-auto flex flex-col md:flex-row items-stretch md:items-center justify-between lg:justify-end gap-2">
-      <div class="w-full md:flex-1 lg:flex-initial min-w-0 flex items-center space-x-1.5 studio-well px-2 py-1 rounded-lg">
-        <label for="select-theme" class="text-[10px] font-code opacity-65 shrink-0">Theme</label>
-        <select id="select-theme" onchange="app.setTheme(this.value)" class="studio-control text-xs rounded-md px-2 py-1 cursor-pointer focus:outline-none w-full lg:w-64 min-w-0">
-          <option value="day">Day</option>
-          <option value="night">Night</option>
-          <option value="cyber">Cyber</option>
-          <option value="pastel">Pastel</option>
-          <option value="gbc">Game Boy Color-Style</option>
-          <option value="tv">14" CRT Philips-Style</option>
-          <option value="psp">PSP-Style</option>
-          <option value="lenovo">11" Lenovo-Style</option>
-        </select>
+      <div id="theme-dropdown" class="relative w-full md:flex-1 lg:flex-initial min-w-0 flex items-center space-x-1.5 studio-well px-2 py-1 rounded-lg">
+        <label for="select-theme-btn" class="text-[10px] font-code opacity-65 shrink-0">Theme</label>
+        <button id="select-theme-btn" type="button" onclick="app.toggleDropdown('theme-menu', event)" aria-haspopup="listbox" aria-expanded="false" class="studio-control text-xs rounded-md px-2 py-1 cursor-pointer focus:outline-none w-full lg:w-64 min-w-0 flex items-center justify-between gap-2">
+          <span id="select-theme-label" class="truncate">Night</span>
+          <i class="fa-solid fa-chevron-down text-[9px] opacity-65 shrink-0"></i>
+        </button>
+
+        <div id="theme-menu" role="listbox" class="hidden absolute left-0 right-0 top-full mt-1.5 studio-panel border rounded-lg shadow-2xl p-1 z-50 max-h-64 overflow-y-auto space-y-0.5">
+          <button type="button" data-value="day" onclick="app.selectThemeOption('day')" class="w-full text-left text-xs px-2.5 py-1.5 rounded-md transition flex items-center justify-between">Day</button>
+          <button type="button" data-value="night" onclick="app.selectThemeOption('night')" class="w-full text-left text-xs px-2.5 py-1.5 rounded-md transition flex items-center justify-between">Night</button>
+          <button type="button" data-value="cyber" onclick="app.selectThemeOption('cyber')" class="w-full text-left text-xs px-2.5 py-1.5 rounded-md transition flex items-center justify-between">Cyber</button>
+          <button type="button" data-value="pastel" onclick="app.selectThemeOption('pastel')" class="w-full text-left text-xs px-2.5 py-1.5 rounded-md transition flex items-center justify-between">Pastel</button>
+          <button type="button" data-value="gbc" onclick="app.selectThemeOption('gbc')" class="w-full text-left text-xs px-2.5 py-1.5 rounded-md transition flex items-center justify-between">Game Boy Color-Style</button>
+          <button type="button" data-value="tv" onclick="app.selectThemeOption('tv')" class="w-full text-left text-xs px-2.5 py-1.5 rounded-md transition flex items-center justify-between">14" CRT Philips-Style</button>
+          <button type="button" data-value="psp" onclick="app.selectThemeOption('psp')" class="w-full text-left text-xs px-2.5 py-1.5 rounded-md transition flex items-center justify-between">PSP-Style</button>
+          <button type="button" data-value="lenovo" onclick="app.selectThemeOption('lenovo')" class="w-full text-left text-xs px-2.5 py-1.5 rounded-md transition flex items-center justify-between">11" Lenovo-Style</button>
+        </div>
       </div>
 
       <div class="flex items-center justify-end gap-1.5 shrink-0">
@@ -183,7 +186,7 @@
         </button>
 
         <button id="btn-toggle-crt" onclick="app.toggleCRT()" class="w-8 h-8 rounded-lg studio-control text-xs flex items-center justify-center" title="Toggle CRT Scanlines" aria-label="Toggle CRT Scanlines">
-          <i class="fa-solid fa-tv text-sky-500"></i>
+          <i id="icon-crt" class="fa-solid fa-tv text-sky-500 opacity-50"></i>
         </button>
 
         <button onclick="app.openDevToolsModal()" class="w-8 h-8 rounded-lg studio-control text-xs flex items-center justify-center" title="Developer Tools" aria-label="Developer Tools">
@@ -318,17 +321,24 @@
       <!-- PERSISTENT PALETTE SWATCHES -->
       <div data-sidebar-section="palette" class="hidden md:block px-3.5 py-2.5 md:border-t studio-divider space-y-2">
         <div class="flex justify-between items-center">
-          <label class="text-[10px] font-code opacity-65">Palette</label>
-          <select id="select-preset-palette" onchange="app.loadPalettePreset(this.value)" class="studio-control text-[10px] rounded px-2 py-0.5 focus:outline-none">
-            <option value="day">Daylight Paper</option>
-            <option value="night">Midnight Neon</option>
-            <option value="cyber">Cyber Matrix</option>
-            <option value="pastel">Pastel Chalk</option>
-            <option value="gbc">Game Boy Kiwi</option>
-            <option value="tv">Philips Silver</option>
-            <option value="psp">PSP Gloss</option>
-            <option value="lenovo">Lenovo Slate</option>
-          </select>
+          <label for="select-preset-palette-btn" class="text-[10px] font-code opacity-65">Palette</label>
+          <div id="palette-dropdown" class="relative">
+            <button id="select-preset-palette-btn" type="button" onclick="app.toggleDropdown('palette-menu', event)" aria-haspopup="listbox" aria-expanded="false" class="studio-control text-[10px] rounded px-2 py-0.5 focus:outline-none flex items-center gap-1.5">
+              <span id="select-preset-palette-label">Midnight Neon</span>
+              <i class="fa-solid fa-chevron-down text-[8px] opacity-65"></i>
+            </button>
+
+            <div id="palette-menu" role="listbox" class="hidden absolute right-0 bottom-full mb-1.5 md:bottom-auto md:top-full md:mt-1.5 w-44 studio-panel border rounded-lg shadow-2xl p-1 z-50 max-h-60 overflow-y-auto space-y-0.5">
+              <button type="button" data-value="day" onclick="app.selectPaletteOption('day')" class="w-full text-left text-[11px] px-2 py-1 rounded transition">Daylight Paper</button>
+              <button type="button" data-value="night" onclick="app.selectPaletteOption('night')" class="w-full text-left text-[11px] px-2 py-1 rounded transition">Midnight Neon</button>
+              <button type="button" data-value="cyber" onclick="app.selectPaletteOption('cyber')" class="w-full text-left text-[11px] px-2 py-1 rounded transition">Cyber Matrix</button>
+              <button type="button" data-value="pastel" onclick="app.selectPaletteOption('pastel')" class="w-full text-left text-[11px] px-2 py-1 rounded transition">Pastel Chalk</button>
+              <button type="button" data-value="gbc" onclick="app.selectPaletteOption('gbc')" class="w-full text-left text-[11px] px-2 py-1 rounded transition">Game Boy Kiwi</button>
+              <button type="button" data-value="tv" onclick="app.selectPaletteOption('tv')" class="w-full text-left text-[11px] px-2 py-1 rounded transition">Philips Silver</button>
+              <button type="button" data-value="psp" onclick="app.selectPaletteOption('psp')" class="w-full text-left text-[11px] px-2 py-1 rounded transition">PSP Gloss</button>
+              <button type="button" data-value="lenovo" onclick="app.selectPaletteOption('lenovo')" class="w-full text-left text-[11px] px-2 py-1 rounded transition">Lenovo Slate</button>
+            </div>
+          </div>
         </div>
 
         <div id="palette-swatches" class="grid grid-cols-8 gap-1.5 p-2 studio-well rounded-lg"></div>
@@ -646,7 +656,7 @@
 
       <!-- Live Status Bar -->
       <div class="absolute bottom-2 left-4 right-4 hidden md:grid grid-cols-4 items-center text-[11px] font-code tabular-nums opacity-60 pointer-events-none status-bar-el">
-        <div id="status-coords" class="text-left">X: 0, Y: 0</div>
+        <div id="status-coords" class="text-left">X: 0, Y: 0 (Freehand)</div>
         <div id="status-pixels" class="text-center">Active Pixels: 0</div>
         <div id="status-entropy" class="text-center">Entropy: 0.00 bits</div>
         <div id="status-fps" class="text-right">FPS: 60</div>
@@ -660,11 +670,26 @@
       var boot = window.__AAB_BOOT__;
       if (!boot) return;
 
-      var selectTheme = document.getElementById('select-theme');
-      if (selectTheme) selectTheme.value = boot.theme;
+      var themeLabels = {
+        day: 'Day', night: 'Night', cyber: 'Cyber', pastel: 'Pastel',
+        gbc: 'Game Boy Color-Style', tv: '14" CRT Philips-Style', psp: 'PSP-Style', lenovo: '11" Lenovo-Style'
+      };
+      var paletteLabels = {
+        day: 'Daylight Paper', night: 'Midnight Neon', cyber: 'Cyber Matrix', pastel: 'Pastel Chalk',
+        gbc: 'Game Boy Kiwi', tv: 'Philips Silver', psp: 'PSP Gloss', lenovo: 'Lenovo Slate'
+      };
 
-      var selectPalette = document.getElementById('select-preset-palette');
-      if (selectPalette) selectPalette.value = boot.palette;
+      var themeLabel = document.getElementById('select-theme-label');
+      if (themeLabel) themeLabel.textContent = themeLabels[boot.theme] || 'Night';
+      document.querySelectorAll('#theme-menu [data-value]').forEach(function (el) {
+        if (el.dataset.value === boot.theme) el.classList.add('studio-chip-active');
+      });
+
+      var paletteLabel = document.getElementById('select-preset-palette-label');
+      if (paletteLabel) paletteLabel.textContent = paletteLabels[boot.palette] || 'Midnight Neon';
+      document.querySelectorAll('#palette-menu [data-value]').forEach(function (el) {
+        if (el.dataset.value === boot.palette) el.classList.add('studio-chip-active');
+      });
 
       var swatchBox = document.getElementById('palette-swatches');
       if (swatchBox && Array.isArray(boot.colors)) {
@@ -706,8 +731,18 @@
       var gridBtn = document.getElementById('btn-toggle-gridlines');
       if (gridBtn) gridBtn.textContent = boot.showGridlines ? 'On' : 'Off';
 
+      var statusCoords = document.getElementById('status-coords');
+      if (statusCoords) statusCoords.textContent = boot.showGridlines ? 'X: 0, Y: 0' : 'X: 0, Y: 0 (Freehand)';
+
       var viewport = document.getElementById('hardware-viewport');
       if (viewport && boot.crtEnabled) viewport.classList.add('crt-active');
+
+      var crtIcon = document.getElementById('icon-crt');
+      if (crtIcon) {
+        crtIcon.className = boot.crtEnabled
+          ? 'fa-solid fa-tv text-sky-500'
+          : 'fa-solid fa-tv text-sky-500 opacity-50';
+      }
 
       var audioIcon = document.getElementById('icon-audio');
       if (audioIcon && !boot.audioEnabled) {
