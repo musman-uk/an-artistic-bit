@@ -28,6 +28,7 @@ class AnArtisticBitApp {
     this.lastPaintSoundTime = 0;
     this.bufferCanvas = null;
     this.bufferCtx = null;
+    this.preReplayGrid = null;
     this.toolCursors = { ...FALLBACK_CURSORS };
 
     const restored = this.state.loadFromStorage();
@@ -43,12 +44,14 @@ class AnArtisticBitApp {
       ThemeManager.applyTheme(targetTheme, this.state);
 
       const presetMap = {
-        night: 'night',
         day: 'day',
+        night: 'night',
+        cyber: 'cyber',
+        pastel: 'pastel',
         gbc: 'gbc',
         tv: 'arcade',
-        lenovo: 'office',
-        psp: 'psp'
+        psp: 'psp',
+        lenovo: 'office'
       };
       const initialPalette = this.state.hasCustomTheme
         ? (this.state.activePalette || presetMap[targetTheme] || 'night')
@@ -145,12 +148,14 @@ class AnArtisticBitApp {
 
   setupActiveCanvas() {
     const canvasIds = {
-      night: 'canvas-studio',
       day: 'canvas-studio',
+      night: 'canvas-studio',
+      cyber: 'canvas-studio',
+      pastel: 'canvas-studio',
       gbc: 'canvas-gbc',
       tv: 'canvas-tv',
-      lenovo: 'canvas-lenovo',
-      psp: 'canvas-psp'
+      psp: 'canvas-psp',
+      lenovo: 'canvas-lenovo'
     };
 
     const targetId = canvasIds[this.state.activeTheme] || 'canvas-studio';
@@ -163,8 +168,44 @@ class AnArtisticBitApp {
     }
   }
 
+  syncFocusBoxSize() {
+    const studioShell = document.getElementById('shell-studio');
+    const hwBoxes = document.querySelectorAll('.hw-screen-box');
+
+    if (studioShell) {
+      studioShell.style.width = '';
+      studioShell.style.height = '';
+    }
+    hwBoxes.forEach(box => {
+      box.style.width = '';
+      box.style.height = '';
+    });
+
+    if (!this.state.focusMode) return;
+
+    const viewport = document.getElementById('hardware-viewport');
+    if (!viewport) return;
+
+    const rect = viewport.getBoundingClientRect();
+    const styles = getComputedStyle(viewport);
+    const padX = (parseFloat(styles.paddingLeft) || 0) + (parseFloat(styles.paddingRight) || 0);
+    const padY = (parseFloat(styles.paddingTop) || 0) + (parseFloat(styles.paddingBottom) || 0);
+    const squareSize = Math.max(120, Math.floor(Math.min(rect.width - padX, rect.height - padY)));
+
+    const isStudioTheme = ['day', 'night', 'cyber', 'pastel'].includes(this.state.activeTheme);
+    if (isStudioTheme && studioShell) {
+      studioShell.style.width = `${squareSize}px`;
+      studioShell.style.height = `${squareSize}px`;
+    } else if (this.canvas?.parentElement) {
+      this.canvas.parentElement.style.width = `${squareSize}px`;
+      this.canvas.parentElement.style.height = `${squareSize}px`;
+    }
+  }
+
   resizeCanvas() {
     if (!this.canvas) return;
+    this.syncFocusBoxSize();
+
     const container = this.canvas.parentElement;
     const rect = container.getBoundingClientRect();
     const size = Math.floor(Math.min(rect.width, rect.height));
@@ -179,6 +220,27 @@ class AnArtisticBitApp {
 
   setupEventListeners() {
     window.addEventListener('resize', () => this.resizeCanvas());
+
+    window.addEventListener('keydown', (e) => {
+      const tag = e.target?.tagName;
+      if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
+
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !e.shiftKey) {
+        e.preventDefault();
+        this.undo();
+      } else if (e.key === 'Escape') {
+        if (this.state.isReplaying) {
+          this.stopReplay(true);
+          return;
+        }
+        ['modal-builders-byte', 'modal-souvenir', 'modal-devtools'].forEach(id => {
+          const modal = document.getElementById(id);
+          if (modal && !modal.classList.contains('hidden')) {
+            this.closeModal(id);
+          }
+        });
+      }
+    });
 
     const handlePointerDown = (e) => {
       if (e.cancelable) e.preventDefault();
@@ -352,10 +414,6 @@ class AnArtisticBitApp {
       this.synth.playSound('paint', this.state.activeTheme, this.state.audioEnabled, 380);
       this.state.isMouseDown = false;
       this.state.saveToStorage();
-    } else if (this.state.currentTool === 'picker') {
-      const picked = this.state.grid[y][x];
-      if (picked) this.setColor(picked);
-      this.state.isMouseDown = false;
     }
   }
 
@@ -436,7 +494,8 @@ class AnArtisticBitApp {
     }
 
     if (this.state.showGridlines) {
-      this.ctx.strokeStyle = this.state.activeTheme === 'day'
+      const lightThemes = ['day', 'pastel'];
+      this.ctx.strokeStyle = lightThemes.includes(this.state.activeTheme)
         ? 'rgba(28, 25, 23, 0.1)'
         : 'rgba(255, 255, 255, 0.08)';
       this.ctx.lineWidth = 1;
@@ -459,9 +518,33 @@ class AnArtisticBitApp {
     document.getElementById('status-entropy').innerText = `Entropy: ${stats.entropy.toFixed(2)} bits`;
   }
 
+  applyReplayAction(action) {
+    const targetSize = this.state.gridSize;
+    const sourceSize = action.gridSize || targetSize;
+
+    if (sourceSize === targetSize) {
+      if (this.state.grid[action.y]) {
+        this.state.grid[action.y][action.x] = action.color;
+      }
+      return;
+    }
+
+    const x0 = Math.floor((action.x / sourceSize) * targetSize);
+    const y0 = Math.floor((action.y / sourceSize) * targetSize);
+    const x1 = Math.max(x0 + 1, Math.floor(((action.x + 1) / sourceSize) * targetSize));
+    const y1 = Math.max(y0 + 1, Math.floor(((action.y + 1) / sourceSize) * targetSize));
+
+    for (let y = y0; y < Math.min(targetSize, y1); y++) {
+      for (let x = x0; x < Math.min(targetSize, x1); x++) {
+        this.state.grid[y][x] = action.color;
+      }
+    }
+  }
+
   startReplay() {
-    if (this.state.actionLog.length === 0) return;
+    if (this.state.isReplaying || this.state.actionLog.length === 0) return;
     this.state.isReplaying = true;
+    this.preReplayGrid = this.state.grid.map(row => [...row]);
     document.getElementById('overlay-replay').classList.remove('hidden');
 
     this.state.grid = Array(this.state.gridSize).fill(null).map(() => Array(this.state.gridSize).fill(null));
@@ -471,15 +554,12 @@ class AnArtisticBitApp {
 
     this.state.replayTimer = setInterval(() => {
       if (index >= this.state.actionLog.length) {
-        this.stopReplay();
+        this.stopReplay(false);
         return;
       }
 
       for (let s = 0; s < stepStride && index < this.state.actionLog.length; s++, index++) {
-        const action = this.state.actionLog[index];
-        if (this.state.grid[action.y]) {
-          this.state.grid[action.y][action.x] = action.color;
-        }
+        this.applyReplayAction(this.state.actionLog[index]);
       }
 
       if (index % 3 === 0) {
@@ -488,9 +568,13 @@ class AnArtisticBitApp {
     }, 18);
   }
 
-  stopReplay() {
+  stopReplay(restoreSnapshot = false) {
     this.state.isReplaying = false;
     clearInterval(this.state.replayTimer);
+    if (restoreSnapshot && this.preReplayGrid && this.preReplayGrid.length === this.state.gridSize) {
+      this.state.grid = this.preReplayGrid;
+    }
+    this.preReplayGrid = null;
     document.getElementById('overlay-replay').classList.add('hidden');
   }
 
@@ -499,17 +583,19 @@ class AnArtisticBitApp {
     ThemeManager.applyTheme(themeKey, this.state);
 
     const paletteByTheme = {
-      night: 'night',
       day: 'day',
+      night: 'night',
+      cyber: 'cyber',
+      pastel: 'pastel',
       gbc: 'gbc',
       tv: 'arcade',
-      lenovo: 'office',
-      psp: 'psp'
+      psp: 'psp',
+      lenovo: 'office'
     };
     this.loadPalettePreset(paletteByTheme[themeKey] || 'night', true, false);
 
     this.state.saveToStorage();
-    setTimeout(() => this.setupActiveCanvas(), 50);
+    this.setupActiveCanvas();
   }
 
   toggleFocusMode() {
@@ -527,7 +613,7 @@ class AnArtisticBitApp {
       if (btnFocus) btnFocus.title = 'Switch to Focus View';
       if (iconFocus) iconFocus.className = 'fa-solid fa-expand text-amber-500';
     }
-    setTimeout(() => this.resizeCanvas(), 50);
+    this.resizeCanvas();
   }
 
   setTool(tool) {
@@ -608,7 +694,8 @@ class AnArtisticBitApp {
   }
 
   loadPalettePreset(name, setDefaultColor = true, persist = true) {
-    const resolvedName = PALETTES[name] ? name : 'night';
+    const mappedName = name === 'monochrome' ? 'cyber' : name;
+    const resolvedName = PALETTES[mappedName] ? mappedName : 'night';
     const colors = PALETTES[resolvedName];
     this.state.activePalette = resolvedName;
 

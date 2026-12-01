@@ -6,7 +6,7 @@ export class AppState {
     this.gridSize = FREEHAND_RESOLUTION;
     this.lastGridResolution = 32;
     this.currentMode = 'studio';
-    this.currentTool = 'pencil'; // 'pencil' | 'line' | 'bucket' | 'eraser' | 'picker'
+    this.currentTool = 'pencil'; // 'pencil' | 'line' | 'bucket' | 'eraser'
     this.currentBehavior = 'off'; // 'off' | 'sand' | 'glitch' | 'bleed' | 'wave'
     this.symmetryMode = 'off'; // 'off' | 'x' | 'y' | 'quad'
     this.currentColor = '#6366f1';
@@ -14,7 +14,7 @@ export class AppState {
     this.showGridlines = false;
     this.crtEnabled = false;
     this.audioEnabled = true;
-    this.activeTheme = 'night'; // 'night' | 'day' | 'gbc' | 'tv' | 'lenovo' | 'psp'
+    this.activeTheme = 'night'; // 'day' | 'night' | 'cyber' | 'pastel' | 'gbc' | 'tv' | 'psp' | 'lenovo'
     this.activePalette = 'night';
     this.hasCustomTheme = false;
     this.focusMode = false;
@@ -22,6 +22,7 @@ export class AppState {
     this.grid = [];
     this.actionLog = [];
     this.undoStack = [];
+    this.activeTimers = [];
 
     this.lineStart = null;
     this.lineEnd = null;
@@ -35,7 +36,15 @@ export class AppState {
     this.frameCount = 0;
   }
 
+  clearActiveTimers() {
+    if (Array.isArray(this.activeTimers)) {
+      this.activeTimers.forEach(id => clearInterval(id));
+      this.activeTimers = [];
+    }
+  }
+
   initGrid() {
+    this.clearActiveTimers();
     this.grid = Array(this.gridSize).fill(null).map(() => Array(this.gridSize).fill(null));
     this.actionLog = [];
     this.undoStack = [];
@@ -79,6 +88,7 @@ export class AppState {
 
   undo() {
     if (this.undoStack.length > 0) {
+      this.clearActiveTimers();
       const state = this.undoStack.pop();
       this.grid = state.grid;
       if (state.gridSize) this.gridSize = state.gridSize;
@@ -91,6 +101,7 @@ export class AppState {
   }
 
   clearGrid() {
+    this.clearActiveTimers();
     this.saveUndoState();
     this.grid = Array(this.gridSize).fill(null).map(() => Array(this.gridSize).fill(null));
     this.actionLog = [];
@@ -101,7 +112,14 @@ export class AppState {
     if (x < 0 || x >= this.gridSize || y < 0 || y >= this.gridSize) return;
     if (this.grid[y][x] === color) return;
     this.grid[y][x] = color;
-    this.actionLog.push({ x, y, color, mode: this.currentBehavior, timestamp: Date.now() });
+    this.actionLog.push({
+      x,
+      y,
+      color,
+      mode: this.currentBehavior,
+      timestamp: Date.now(),
+      gridSize: this.gridSize
+    });
   }
 
   saveToStorage() {
@@ -157,12 +175,13 @@ export class AppState {
 
       let resolvedPalette = data.activePalette || this.activeTheme;
       if (resolvedPalette === 'midnight') resolvedPalette = 'night';
+      if (resolvedPalette === 'monochrome') resolvedPalette = 'cyber';
       this.activePalette = resolvedPalette;
 
-      const legacyHardwareTheme = ['gbc', 'tv', 'lenovo', 'psp', 'workstation'].includes(data.activeTheme);
+      const legacyCustomTheme = ['cyber', 'pastel', 'gbc', 'tv', 'lenovo', 'psp', 'workstation'].includes(data.activeTheme);
       this.hasCustomTheme = typeof data.hasCustomTheme === 'boolean'
         ? data.hasCustomTheme
-        : legacyHardwareTheme;
+        : legacyCustomTheme;
 
       this.currentColor = data.currentColor || '#6366f1';
       this.symmetryMode = data.symmetryMode || 'off';
@@ -179,7 +198,14 @@ export class AppState {
           const [x, y, color] = entry;
           if (x >= 0 && x < this.gridSize && y >= 0 && y < this.gridSize && typeof color === 'string') {
             this.grid[y][x] = color;
-            this.actionLog.push({ x, y, color, mode: 'studio', timestamp: Date.now() });
+            this.actionLog.push({
+              x,
+              y,
+              color,
+              mode: 'studio',
+              timestamp: Date.now(),
+              gridSize: this.gridSize
+            });
           }
         }
       }
