@@ -7,8 +7,8 @@ export class PhysicsEngine {
       this.updateSand(state, synth);
     } else if (state.currentBehavior === 'glitch') {
       this.updateGlitch(state);
-    } else if (state.currentBehavior === 'bleed') {
-      this.updateBleed(state);
+    } else if (state.currentBehavior === 'ember') {
+      this.updateEmber(state);
     }
   }
 
@@ -69,7 +69,7 @@ export class PhysicsEngine {
     }
   }
 
-  static updateBleed(state) {
+  static updateEmber(state) {
     const directions = [
       [0, 1],
       [0, -1],

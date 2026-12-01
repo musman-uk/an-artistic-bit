@@ -7,7 +7,7 @@ export class AppState {
     this.lastGridResolution = 32;
     this.currentMode = 'studio';
     this.currentTool = 'pencil'; // 'pencil' | 'line' | 'bucket' | 'eraser'
-    this.currentBehavior = 'off'; // 'off' | 'sand' | 'glitch' | 'bleed' | 'wave'
+    this.currentBehavior = 'off'; // 'off' | 'sand' | 'glitch' | 'ember' | 'wave'
     this.symmetryMode = 'off'; // 'off' | 'x' | 'y' | 'quad'
     this.currentColor = '#6366f1';
     this.simSpeed = 1.0;
@@ -176,6 +176,8 @@ export class AppState {
       let resolvedPalette = data.activePalette || this.activeTheme;
       if (resolvedPalette === 'midnight') resolvedPalette = 'night';
       if (resolvedPalette === 'monochrome') resolvedPalette = 'cyber';
+      if (resolvedPalette === 'arcade') resolvedPalette = 'tv';
+      if (resolvedPalette === 'office') resolvedPalette = 'lenovo';
       this.activePalette = resolvedPalette;
 
       const legacyCustomTheme = ['cyber', 'pastel', 'gbc', 'tv', 'lenovo', 'psp', 'workstation'].includes(data.activeTheme);

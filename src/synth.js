@@ -39,8 +39,6 @@ export class SynthAudio {
       osc.type = 'square';
     } else if (activeTheme === 'tv' || activeTheme === 'psp') {
       osc.type = 'sine';
-    } else if (activeTheme === 'lenovo') {
-      osc.type = 'triangle';
     } else {
       osc.type = 'triangle';
     }

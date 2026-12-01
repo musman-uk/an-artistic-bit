@@ -4,9 +4,9 @@ export const PALETTES = {
   cyber: ['#00ff66', '#00cc55', '#008833', '#004411', '#ffb000', '#00f0ff', '#020617', '#ffffff'],
   pastel: ['#f472b6', '#fb923c', '#facc15', '#4ade80', '#38bdf8', '#c084fc', '#f1f5f9', '#fda4af'],
   gbc: ['#e11d48', '#84cc16', '#65a30d', '#3f6212', '#1a2e05', '#ecfccb', '#06b6d4', '#ffffff'],
-  arcade: ['#0284c7', '#e11d48', '#ea580c', '#ca8a04', '#16a34a', '#9333ea', '#0f172a', '#facc15'],
+  tv: ['#0284c7', '#e11d48', '#ea580c', '#ca8a04', '#16a34a', '#9333ea', '#0f172a', '#facc15'],
   psp: ['#38bdf8', '#818cf8', '#f472b6', '#34d399', '#fbbf24', '#a1a1aa', '#ffffff', '#09090b'],
-  office: ['#cbd5e1', '#2563eb', '#0d9488', '#d97706', '#e11d48', '#64748b', '#f8fafc', '#18181b']
+  lenovo: ['#cbd5e1', '#2563eb', '#0d9488', '#d97706', '#e11d48', '#64748b', '#f8fafc', '#18181b']
 };
 
 export const THEME_TITLES = {
@@ -18,6 +18,17 @@ export const THEME_TITLES = {
   tv: '14" CRT Philips-Style',
   psp: 'PSP-Style',
   lenovo: '11" Lenovo-Style'
+};
+
+export const THEME_DEFAULT_PALETTES = {
+  day: 'day',
+  night: 'night',
+  cyber: 'cyber',
+  pastel: 'pastel',
+  gbc: 'gbc',
+  tv: 'tv',
+  psp: 'psp',
+  lenovo: 'lenovo'
 };
 
 export const THEME_FAVICONS = {

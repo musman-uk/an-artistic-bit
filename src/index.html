@@ -8,15 +8,16 @@
 
   <script>
     (function () {
+      // Keep synced with PALETTES & THEME_DEFAULT_PALETTES in src/themes.js
       var palettes = {
         day: ['#4f46e5', '#2563eb', '#0d9488', '#16a34a', '#d97706', '#e11d48', '#1c1917', '#faf8f5'],
         night: ['#6366f1', '#3b82f6', '#06b6d4', '#10b981', '#f59e0b', '#ec4899', '#f8fafc', '#020617'],
         cyber: ['#00ff66', '#00cc55', '#008833', '#004411', '#ffb000', '#00f0ff', '#020617', '#ffffff'],
         pastel: ['#f472b6', '#fb923c', '#facc15', '#4ade80', '#38bdf8', '#c084fc', '#f1f5f9', '#fda4af'],
         gbc: ['#e11d48', '#84cc16', '#65a30d', '#3f6212', '#1a2e05', '#ecfccb', '#06b6d4', '#ffffff'],
-        arcade: ['#0284c7', '#e11d48', '#ea580c', '#ca8a04', '#16a34a', '#9333ea', '#0f172a', '#facc15'],
+        tv: ['#0284c7', '#e11d48', '#ea580c', '#ca8a04', '#16a34a', '#9333ea', '#0f172a', '#facc15'],
         psp: ['#38bdf8', '#818cf8', '#f472b6', '#34d399', '#fbbf24', '#a1a1aa', '#ffffff', '#09090b'],
-        office: ['#cbd5e1', '#2563eb', '#0d9488', '#d97706', '#e11d48', '#64748b', '#f8fafc', '#18181b']
+        lenovo: ['#cbd5e1', '#2563eb', '#0d9488', '#d97706', '#e11d48', '#64748b', '#f8fafc', '#18181b']
       };
       var presetMap = {
         day: 'day',
@@ -24,9 +25,9 @@
         cyber: 'cyber',
         pastel: 'pastel',
         gbc: 'gbc',
-        tv: 'arcade',
+        tv: 'tv',
         psp: 'psp',
-        lenovo: 'office'
+        lenovo: 'lenovo'
       };
       var validThemes = ['day', 'night', 'cyber', 'pastel', 'gbc', 'tv', 'psp', 'lenovo'];
       var preferred = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'day' : 'night';
@@ -58,6 +59,8 @@
             var resolvedPalette = data.activePalette || resolvedTheme;
             if (resolvedPalette === 'midnight') resolvedPalette = 'night';
             if (resolvedPalette === 'monochrome') resolvedPalette = 'cyber';
+            if (resolvedPalette === 'arcade') resolvedPalette = 'tv';
+            if (resolvedPalette === 'office') resolvedPalette = 'lenovo';
 
             var initialPalette = hasCustom
               ? (resolvedPalette || presetMap[theme] || 'night')
@@ -290,7 +293,7 @@
             </div>
           </button>
 
-          <button onclick="app.setBehavior('bleed')" id="behavior-bleed" class="behavior-btn p-2 rounded-lg studio-well text-left transition flex items-center space-x-2">
+          <button onclick="app.setBehavior('ember')" id="behavior-ember" class="behavior-btn p-2 rounded-lg studio-well text-left transition flex items-center space-x-2">
             <div class="p-1.5 rounded bg-rose-500/15 text-rose-500 shrink-0">
               <i class="fa-solid fa-fire-flame-curved text-[10px]"></i>
             </div>
@@ -322,9 +325,9 @@
             <option value="cyber">Cyber Matrix</option>
             <option value="pastel">Pastel Chalk</option>
             <option value="gbc">Game Boy Kiwi</option>
-            <option value="arcade">Philips Silver</option>
+            <option value="tv">Philips Silver</option>
             <option value="psp">PSP Gloss</option>
-            <option value="office">Lenovo Slate</option>
+            <option value="lenovo">Lenovo Slate</option>
           </select>
         </div>
 
