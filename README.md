@@ -1,6 +1,6 @@
 # 🟦 An Artistic Bit
 
-This repository contains [An Artistic Bit](https://musman-uk.github.io/an-artistic-bit/) – an interactive retro display pixel studio and physics sandbox web application featuring Night and Day studio modes, classic hardware display themes, Web Audio sound synthesis, granular physics, and souvenir card exports built with Parcel and Tailwind CSS.
+This repository contains [An Artistic Bit](https://musman-uk.github.io/an-artistic-bit/) – an interactive retro display pixel studio and physics sandbox web application featuring Day, Night, Cyber, and Pastel studio modes, classic hardware display themes, Web Audio sound synthesis, granular physics, and souvenir card exports built with Parcel and Tailwind CSS.
 
 ---
 
@@ -15,7 +15,7 @@ A short summary of what each part of the project contains:
 - `src/physics.js` – granular physics reactor logic for sand gravity, chroma glitch, ember heat bleed, and wave ripples  
 - `src/state.js` – central state container managing pixel grid matrices, auto-save storage, tool configurations, and undo history  
 - `src/style.css` – custom CSS definitions for studio and hardware themes, CRT scanline effects, glass glare, and layout rules  
-- `src/synth.js` – Web Audio API synthesizer for theme-specific sound effects and timbres  
+- `src/synth.js` – Web Audio API synthesizer for hardware-tailored sound timbres and audio effects  
 - `src/themes.js` – preset color palette data, color-scheme detection, dynamic favicons, and environmental theme display managers  
 - `src/tools.js` – drawing algorithms for pencil, smooth freehand curves, line, flood fill, eraser, and symmetry axes  
 - `.gitignore` – patterns specifying files and directories excluded from version control  

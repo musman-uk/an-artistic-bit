@@ -1,26 +1,30 @@
 export const PALETTES = {
-  night: ['#6366f1', '#3b82f6', '#06b6d4', '#10b981', '#f59e0b', '#ec4899', '#f8fafc', '#020617'],
   day: ['#4f46e5', '#2563eb', '#0d9488', '#16a34a', '#d97706', '#e11d48', '#1c1917', '#faf8f5'],
+  night: ['#6366f1', '#3b82f6', '#06b6d4', '#10b981', '#f59e0b', '#ec4899', '#f8fafc', '#020617'],
+  cyber: ['#00ff66', '#00cc55', '#008833', '#004411', '#ffb000', '#00f0ff', '#020617', '#ffffff'],
+  pastel: ['#f472b6', '#fb923c', '#facc15', '#4ade80', '#38bdf8', '#c084fc', '#f1f5f9', '#fda4af'],
   gbc: ['#e11d48', '#84cc16', '#65a30d', '#3f6212', '#1a2e05', '#ecfccb', '#06b6d4', '#ffffff'],
   arcade: ['#0284c7', '#e11d48', '#ea580c', '#ca8a04', '#16a34a', '#9333ea', '#0f172a', '#facc15'],
-  office: ['#cbd5e1', '#2563eb', '#0d9488', '#d97706', '#e11d48', '#64748b', '#f8fafc', '#18181b'],
   psp: ['#38bdf8', '#818cf8', '#f472b6', '#34d399', '#fbbf24', '#a1a1aa', '#ffffff', '#09090b'],
-  pastel: ['#f472b6', '#fb923c', '#facc15', '#4ade80', '#38bdf8', '#c084fc', '#f1f5f9', '#fda4af'],
-  monochrome: ['#00ff66', '#00cc55', '#008833', '#004411', '#ffb000', '#00f0ff', '#020617', '#ffffff']
+  office: ['#cbd5e1', '#2563eb', '#0d9488', '#d97706', '#e11d48', '#64748b', '#f8fafc', '#18181b']
 };
 
 export const THEME_TITLES = {
-  night: "Night",
   day: "Day",
+  night: "Night",
+  cyber: "Cyber",
+  pastel: "Pastel",
   gbc: "Game Boy Color-Style",
   tv: '14" CRT Philips-Style',
-  lenovo: '11" Lenovo-Style',
-  psp: 'PSP-Style'
+  psp: 'PSP-Style',
+  lenovo: '11" Lenovo-Style'
 };
 
 export const THEME_FAVICONS = {
-  night: { bg: '#0c0e14', border: '#282e3f', cellA: '#6366f1', cellB: 'rgba(255, 255, 255, 0.22)' },
   day: { bg: '#e0dad0', border: '#cbc3b4', cellA: '#4f46e5', cellB: 'rgba(28, 25, 23, 0.18)' },
+  night: { bg: '#0c0e14', border: '#282e3f', cellA: '#6366f1', cellB: 'rgba(255, 255, 255, 0.22)' },
+  cyber: { bg: '#030604', border: '#166534', cellA: '#00ff66', cellB: 'rgba(0, 255, 102, 0.22)' },
+  pastel: { bg: '#ece2f0', border: '#d8c8e2', cellA: '#ec4899', cellB: 'rgba(46, 34, 54, 0.18)' },
   gbc: { bg: '#0f1b09', border: '#4d7c0f', cellA: '#e11d48', cellB: 'rgba(255, 255, 255, 0.22)' },
   tv: { bg: '#141210', border: '#57534e', cellA: '#0284c7', cellB: 'rgba(255, 255, 255, 0.22)' },
   psp: { bg: '#08080a', border: '#32323a', cellA: '#38bdf8', cellB: 'rgba(255, 255, 255, 0.22)' },
@@ -28,6 +32,30 @@ export const THEME_FAVICONS = {
 };
 
 export const SOUVENIR_THEMES = {
+  day: {
+    cardBg: '#ebe6dd',
+    wellBg: '#e0dad0',
+    border: '#cbc3b4',
+    screenBg: '#faf8f5',
+    screenBorder: '#cbc3b4',
+    text: '#1c1917',
+    muted: '#57534e',
+    accent: '#4f46e5',
+    headerFont: '"Fraunces", Georgia, serif',
+    bodyFont: '"Space Grotesk", "Inter", sans-serif',
+    fontLoadSpec: '700 24px "Fraunces"',
+    bodyFontLoadSpec: '600 14px "Space Grotesk"',
+    headerUppercase: false,
+    headerLetterSpacing: '-0.01em',
+    modalTitleClass: 'text-sm md:text-base font-bold tracking-tight',
+    modalMetaClass: 'text-[11px] opacity-75',
+    modalLabelClass: 'text-[10px] opacity-65 uppercase tracking-wider',
+    modalValueClass: 'text-xs md:text-sm font-bold',
+    pngTitleFont: 'bold 24px "Fraunces", Georgia, serif',
+    pngDateFont: '500 12px "Space Grotesk", sans-serif',
+    pngLabelFont: '600 10px "Space Grotesk", sans-serif',
+    pngValueFont: 'bold 15px "Space Grotesk", sans-serif'
+  },
   night: {
     cardBg: '#13161f',
     wellBg: '#0c0e14',
@@ -52,29 +80,53 @@ export const SOUVENIR_THEMES = {
     pngLabelFont: '600 10px "Space Grotesk", sans-serif',
     pngValueFont: 'bold 15px "Space Grotesk", sans-serif'
   },
-  day: {
-    cardBg: '#ebe6dd',
-    wellBg: '#e0dad0',
-    border: '#cbc3b4',
-    screenBg: '#faf8f5',
-    screenBorder: '#cbc3b4',
-    text: '#1c1917',
-    muted: '#57534e',
-    accent: '#4f46e5',
-    headerFont: '"Fraunces", Georgia, serif',
-    bodyFont: '"Space Grotesk", "Inter", sans-serif',
-    fontLoadSpec: '700 24px "Fraunces"',
-    bodyFontLoadSpec: '600 14px "Space Grotesk"',
+  cyber: {
+    cardBg: '#060b08',
+    wellBg: '#030604',
+    border: '#166534',
+    screenBg: '#000000',
+    screenBorder: '#166534',
+    text: '#bbf7d0',
+    muted: '#4ade80',
+    accent: '#00ff66',
+    headerFont: '"Orbitron", sans-serif',
+    bodyFont: '"Share Tech Mono", monospace',
+    fontLoadSpec: '700 18px "Orbitron"',
+    bodyFontLoadSpec: '400 14px "Share Tech Mono"',
+    headerUppercase: false,
+    headerLetterSpacing: '0.03em',
+    modalTitleClass: 'text-xs md:text-sm font-bold tracking-wide',
+    modalMetaClass: 'text-[11px] opacity-80',
+    modalLabelClass: 'text-[10px] opacity-70 uppercase tracking-wider',
+    modalValueClass: 'text-xs md:text-sm font-bold',
+    pngTitleFont: 'bold 17px "Orbitron", sans-serif',
+    pngDateFont: '400 13px "Share Tech Mono", monospace',
+    pngLabelFont: '400 11px "Share Tech Mono", monospace',
+    pngValueFont: '400 15px "Share Tech Mono", monospace'
+  },
+  pastel: {
+    cardBg: '#f5eef8',
+    wellBg: '#ece2f0',
+    border: '#d8c8e2',
+    screenBg: '#fffcfe',
+    screenBorder: '#d8c8e2',
+    text: '#2e2236',
+    muted: '#6b5878',
+    accent: '#ec4899',
+    headerFont: '"Lora", Georgia, serif',
+    bodyFont: '"Quicksand", sans-serif',
+    fontLoadSpec: '700 24px "Lora"',
+    bodyFontLoadSpec: '600 14px "Quicksand"',
     headerUppercase: false,
     headerLetterSpacing: '-0.01em',
     modalTitleClass: 'text-sm md:text-base font-bold tracking-tight',
-    modalMetaClass: 'text-[11px] opacity-75',
-    modalLabelClass: 'text-[10px] opacity-65 uppercase tracking-wider',
+    modalMetaClass: 'text-[11px] font-semibold opacity-75',
+    modalLabelClass: 'text-[10px] font-semibold opacity-65 uppercase tracking-wider',
     modalValueClass: 'text-xs md:text-sm font-bold',
-    pngTitleFont: 'bold 24px "Fraunces", Georgia, serif',
-    pngDateFont: '500 12px "Space Grotesk", sans-serif',
-    pngLabelFont: '600 10px "Space Grotesk", sans-serif',
-    pngValueFont: 'bold 15px "Space Grotesk", sans-serif'
+    pngTitleFont: 'bold 23px "Lora", Georgia, serif',
+    pngDateFont: '600 12px "Quicksand", sans-serif',
+    pngLabelFont: '600 10px "Quicksand", sans-serif',
+    pngValueFont: 'bold 15px "Quicksand", sans-serif'
   },
   gbc: {
     cardBg: '#16260e',
@@ -124,30 +176,6 @@ export const SOUVENIR_THEMES = {
     pngLabelFont: '15px "VT323", monospace',
     pngValueFont: '20px "VT323", monospace'
   },
-  lenovo: {
-    cardBg: '#272a30',
-    wellBg: '#1c1f24',
-    border: '#4e5461',
-    screenBg: '#020617',
-    screenBorder: '#4e5461',
-    text: '#e2e8f0',
-    muted: '#94a3b8',
-    accent: '#cbd5e1',
-    headerFont: '"Fira Code", monospace',
-    bodyFont: '"Fira Code", monospace',
-    fontLoadSpec: '700 18px "Fira Code"',
-    bodyFontLoadSpec: '600 13px "Fira Code"',
-    headerUppercase: false,
-    headerLetterSpacing: '-0.02em',
-    modalTitleClass: 'text-xs md:text-sm font-bold tracking-tight',
-    modalMetaClass: 'text-[10px] md:text-[11px] opacity-75',
-    modalLabelClass: 'text-[9px] opacity-65 uppercase tracking-wider',
-    modalValueClass: 'text-xs font-bold',
-    pngTitleFont: 'bold 18px "Fira Code", monospace',
-    pngDateFont: '12px "Fira Code", monospace',
-    pngLabelFont: '10px "Fira Code", monospace',
-    pngValueFont: 'bold 13px "Fira Code", monospace'
-  },
   psp: {
     cardBg: '#111114',
     wellBg: '#08080a',
@@ -171,6 +199,30 @@ export const SOUVENIR_THEMES = {
     pngDateFont: '500 12px "Space Grotesk", sans-serif',
     pngLabelFont: '600 10px "Space Grotesk", sans-serif',
     pngValueFont: 'bold 15px "Space Grotesk", sans-serif'
+  },
+  lenovo: {
+    cardBg: '#272a30',
+    wellBg: '#1c1f24',
+    border: '#4e5461',
+    screenBg: '#020617',
+    screenBorder: '#4e5461',
+    text: '#e2e8f0',
+    muted: '#94a3b8',
+    accent: '#cbd5e1',
+    headerFont: '"Fira Code", monospace',
+    bodyFont: '"Fira Code", monospace',
+    fontLoadSpec: '700 18px "Fira Code"',
+    bodyFontLoadSpec: '600 13px "Fira Code"',
+    headerUppercase: false,
+    headerLetterSpacing: '-0.02em',
+    modalTitleClass: 'text-xs md:text-sm font-bold tracking-tight',
+    modalMetaClass: 'text-[10px] md:text-[11px] opacity-75',
+    modalLabelClass: 'text-[9px] opacity-65 uppercase tracking-wider',
+    modalValueClass: 'text-xs font-bold',
+    pngTitleFont: 'bold 18px "Fira Code", monospace',
+    pngDateFont: '12px "Fira Code", monospace',
+    pngLabelFont: '10px "Fira Code", monospace',
+    pngValueFont: 'bold 13px "Fira Code", monospace'
   }
 };
 
@@ -233,6 +285,8 @@ export class ThemeManager {
     if (!THEME_TITLES[themeKey]) themeKey = ThemeManager.getPreferredStudioTheme();
     state.activeTheme = themeKey;
 
+    document.documentElement.dataset.theme = themeKey;
+
     // Remove existing theme classes without wiping structural utilities
     const classList = Array.from(document.body.classList).filter(c => !c.startsWith('theme-'));
     classList.push(`theme-${themeKey}`);
@@ -240,18 +294,11 @@ export class ThemeManager {
 
     ThemeManager.updateFavicon(themeKey);
 
-    // Hide all hardware shell containers
+    // Ensure no legacy .hidden class overrides CSS theme-based shell visibility
     ['shell-studio', 'shell-gbc', 'shell-tv', 'shell-lenovo', 'shell-psp'].forEach(id => {
       const el = document.getElementById(id);
-      if (el) el.classList.add('hidden');
+      if (el) el.classList.remove('hidden');
     });
-
-    // Reveal target shell
-    const shellId = (themeKey === 'night' || themeKey === 'day') ? 'shell-studio' : `shell-${themeKey}`;
-    const activeShell = document.getElementById(shellId);
-    if (activeShell) {
-      activeShell.classList.remove('hidden');
-    }
 
     // Keep dropdown selection synced in UI
     const selectEl = document.getElementById('select-theme');

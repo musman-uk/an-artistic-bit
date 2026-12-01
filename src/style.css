@@ -129,48 +129,35 @@ canvas {
   max-width: 100%;
 }
 
-
-/* THEME 1: NIGHT STUDIO (Warm Charcoal Drafting Desk) */
-body.theme-night {
-  --studio-panel-bg: #13161f;
-  --studio-well-bg: #0c0e14;
-  --studio-control-bg: #1a1e2b;
-  --studio-control-hover: #232838;
-  --studio-border: #282e3f;
-  --studio-accent: #6366f1;
-  --studio-accent-fg: #ffffff;
-  --studio-accent-border: #818cf8;
-  --studio-canvas-bg: #0f1219;
-  --studio-emblem-muted: rgba(255, 255, 255, 0.22);
-  --studio-swatch-border: rgba(255, 255, 255, 0.2);
-
-  font-family: 'Space Grotesk', 'Inter', sans-serif;
-  background-color: #0b0d13;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-  background-size: 20px 20px;
-  color: #f1f5f9;
+/* THEME-SYNCHRONIZED HARDWARE SHELL VISIBILITY */
+#shell-studio,
+#shell-gbc,
+#shell-tv,
+#shell-lenovo,
+#shell-psp {
+  display: none;
 }
-body.theme-night .studio-stage {
-  background: radial-gradient(circle at 50% 45%, rgba(99, 102, 241, 0.07) 0%, rgba(11, 13, 19, 0.65) 75%);
+body.theme-day #shell-studio,
+body.theme-night #shell-studio,
+body.theme-cyber #shell-studio,
+body.theme-pastel #shell-studio {
+  display: flex;
 }
-body.theme-night .studio-frame {
-  background: #161a24;
-  border: 2px solid #2e3548;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 24px 48px rgba(0, 0, 0, 0.75);
+body.theme-gbc #shell-gbc {
+  display: flex;
 }
-body.theme-night .theme-btn-accent {
-  background: #6366f1;
-  color: #ffffff;
-  border: 1px solid #818cf8;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 2px 6px rgba(0, 0, 0, 0.4);
+body.theme-tv #shell-tv {
+  display: flex;
 }
-body.theme-night .theme-header-title,
-body.theme-night .theme-modal-title {
-  font-family: 'Fraunces', Georgia, serif;
-  letter-spacing: -0.01em;
+body.theme-lenovo #shell-lenovo {
+  display: flex;
+}
+body.theme-psp #shell-psp {
+  display: flex;
 }
 
-/* THEME 2: DAY STUDIO (Warm Stone & Cream Drafting Desk) */
+
+/* THEME 1: DAY STUDIO (Warm Stone & Cream Drafting Desk) */
 body.theme-day {
   --studio-panel-bg: #ebe6dd;
   --studio-well-bg: #e0dad0;
@@ -218,7 +205,154 @@ body.theme-day .theme-modal-title {
   letter-spacing: -0.01em;
 }
 
-/* THEME 3: GAME BOY COLOR-STYLE */
+/* THEME 2: NIGHT STUDIO (Warm Charcoal Drafting Desk) */
+body.theme-night {
+  --studio-panel-bg: #13161f;
+  --studio-well-bg: #0c0e14;
+  --studio-control-bg: #1a1e2b;
+  --studio-control-hover: #232838;
+  --studio-border: #282e3f;
+  --studio-accent: #6366f1;
+  --studio-accent-fg: #ffffff;
+  --studio-accent-border: #818cf8;
+  --studio-canvas-bg: #0f1219;
+  --studio-emblem-muted: rgba(255, 255, 255, 0.22);
+  --studio-swatch-border: rgba(255, 255, 255, 0.2);
+
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+  background-color: #0b0d13;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 20px 20px;
+  color: #f1f5f9;
+}
+body.theme-night .studio-stage {
+  background: radial-gradient(circle at 50% 45%, rgba(99, 102, 241, 0.07) 0%, rgba(11, 13, 19, 0.65) 75%);
+}
+body.theme-night .studio-frame {
+  background: #161a24;
+  border: 2px solid #2e3548;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 24px 48px rgba(0, 0, 0, 0.75);
+}
+body.theme-night .theme-btn-accent {
+  background: #6366f1;
+  color: #ffffff;
+  border: 1px solid #818cf8;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+body.theme-night .theme-header-title,
+body.theme-night .theme-modal-title {
+  font-family: 'Fraunces', Georgia, serif;
+  letter-spacing: -0.01em;
+}
+
+/* THEME 3: CYBER STUDIO (Matrix Green & Black Terminal Desk) */
+body.theme-cyber {
+  --studio-panel-bg: #060b08;
+  --studio-well-bg: #030604;
+  --studio-control-bg: #0b140f;
+  --studio-control-hover: #112118;
+  --studio-border: #166534;
+  --studio-accent: #00ff66;
+  --studio-accent-fg: #020403;
+  --studio-accent-border: #4ade80;
+  --studio-status-accent: #00ff66;
+  --studio-canvas-bg: #000000;
+  --studio-emblem-muted: rgba(0, 255, 102, 0.22);
+  --studio-swatch-border: rgba(0, 255, 102, 0.28);
+
+  font-family: 'Share Tech Mono', monospace;
+  background-color: #020403;
+  background-image: radial-gradient(rgba(0, 255, 102, 0.08) 1px, transparent 1px);
+  background-size: 20px 20px;
+  color: #bbf7d0;
+}
+body.theme-cyber button,
+body.theme-cyber select,
+body.theme-cyber input {
+  font-family: 'Share Tech Mono', monospace;
+  letter-spacing: 0.02em;
+}
+body.theme-cyber .studio-stage {
+  background: radial-gradient(circle at 50% 45%, rgba(0, 255, 102, 0.08) 0%, rgba(2, 4, 3, 0.72) 75%);
+}
+body.theme-cyber .studio-frame {
+  background: #070d09;
+  border: 2px solid #166534;
+  box-shadow: inset 0 1px 0 rgba(0, 255, 102, 0.14), 0 24px 48px rgba(0, 0, 0, 0.88);
+}
+body.theme-cyber .theme-btn-accent {
+  background: #00ff66;
+  color: #020403;
+  font-weight: 700;
+  border: 1px solid #4ade80;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 2px 8px rgba(0, 255, 102, 0.25);
+}
+body.theme-cyber .theme-header-title,
+body.theme-cyber .theme-modal-title {
+  font-family: 'Orbitron', sans-serif;
+  color: #00ff66;
+  letter-spacing: 0.03em;
+}
+body.theme-cyber .theme-header-title {
+  font-size: clamp(0.82rem, 3.1vw, 1.08rem);
+}
+
+/* THEME 4: PASTEL STUDIO (Soft Blush & Lavender Chalk Desk) */
+body.theme-pastel {
+  --studio-panel-bg: #f5eef8;
+  --studio-well-bg: #ece2f0;
+  --studio-control-bg: #fbf8fc;
+  --studio-control-hover: #ffffff;
+  --studio-border: #d8c8e2;
+  --studio-accent: #ec4899;
+  --studio-accent-fg: #ffffff;
+  --studio-accent-border: #db2777;
+  --studio-status-accent: #db2777;
+  --studio-canvas-bg: #fffcfe;
+  --studio-emblem-muted: rgba(46, 34, 54, 0.18);
+  --studio-swatch-border: rgba(46, 34, 54, 0.18);
+  --studio-danger-bg: rgba(225, 29, 72, 0.08);
+  --studio-danger-border: rgba(225, 29, 72, 0.3);
+  --studio-danger-fg: #be123c;
+  --studio-danger-hover: rgba(225, 29, 72, 0.15);
+
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 600;
+  background-color: #fdf7fa;
+  background-image: radial-gradient(rgba(192, 132, 252, 0.14) 1px, transparent 1px);
+  background-size: 20px 20px;
+  color: #2e2236;
+}
+body.theme-pastel button,
+body.theme-pastel select,
+body.theme-pastel input {
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 600;
+}
+body.theme-pastel .studio-stage {
+  background: radial-gradient(circle at 50% 45%, rgba(236, 72, 153, 0.06) 0%, rgba(245, 238, 248, 0.45) 75%);
+}
+body.theme-pastel .studio-frame {
+  background: #efe5f4;
+  border: 2px solid #d2bfe0;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75), 0 20px 42px rgba(46, 34, 54, 0.12);
+}
+body.theme-pastel .screen-glare {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0.05) 40%, transparent 60%);
+}
+body.theme-pastel .theme-btn-accent {
+  background: #ec4899;
+  color: #ffffff;
+  border: 1px solid #db2777;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 2px 6px rgba(46, 34, 54, 0.14);
+}
+body.theme-pastel .theme-header-title,
+body.theme-pastel .theme-modal-title {
+  font-family: 'Lora', Georgia, serif;
+  letter-spacing: -0.01em;
+}
+
+/* THEME 5: GAME BOY COLOR-STYLE */
 body.theme-gbc {
   --studio-panel-bg: #16260e;
   --studio-well-bg: #0f1b09;
@@ -229,7 +363,7 @@ body.theme-gbc {
   --studio-accent-fg: #ffffff;
   --studio-accent-border: #fb7185;
 
-  font-family: '"Press Start 2P"', monospace;
+  font-family: 'Press Start 2P', monospace;
   background: radial-gradient(circle at 50% 40%, #1c3d10 0%, #0c1808 60%, #040a03 100%);
   color: #ecfccb;
 }
@@ -243,23 +377,74 @@ body.theme-gbc .studio-panel {
 body.theme-gbc button,
 body.theme-gbc select,
 body.theme-gbc input {
-  font-family: '"Press Start 2P"', monospace;
+  font-family: 'Press Start 2P', monospace;
+}
+body.theme-gbc #select-theme {
+  font-size: clamp(0.35rem, 2.15vw, 0.65rem);
+  padding-left: 0.4rem;
+  padding-right: 0.4rem;
+}
+body.theme-gbc #select-preset-palette {
+  font-size: 0.52rem;
+}
+body.theme-gbc aside label,
+body.theme-gbc [data-sidebar-section="grid"] > div > span {
+  font-size: 0.48rem;
+}
+body.theme-gbc .tool-btn span {
+  font-size: 0.42rem;
+}
+body.theme-gbc .sym-btn {
+  font-size: 0.48rem;
+}
+body.theme-gbc .behavior-btn .min-w-0 > div:first-child {
+  font-size: 0.5rem;
+}
+body.theme-gbc .behavior-btn .min-w-0 > div:last-child {
+  font-size: 0.38rem;
+}
+body.theme-gbc [data-sidebar-section="palette"] .text-xs {
+  font-size: 0.5rem;
+}
+body.theme-gbc [data-sidebar-section="grid"] button {
+  font-size: 0.46rem;
+}
+body.theme-gbc .action-dock {
+  gap: 0.4rem;
+}
+body.theme-gbc .action-dock button {
+  font-size: clamp(0.44rem, 2.05vw, 0.65rem);
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
 }
 body.theme-gbc .theme-btn-accent {
   background: #e11d48;
   color: #ffffff;
   border: 2px solid #881337;
   box-shadow: 0 3px 0 #4c0519;
-  text-transform: uppercase;
 }
 body.theme-gbc .theme-header-title {
-  font-family: '"Press Start 2P"', monospace;
+  font-family: 'Press Start 2P', monospace;
   color: #a3e635;
   text-shadow: 2px 2px 0 #1a2e05;
-  font-size: clamp(0.6rem, 2.5vw, 0.85rem);
+  font-size: clamp(0.3rem, 1.75vw, 0.72rem);
+  white-space: nowrap;
+}
+body.theme-gbc .theme-modal-title {
+  font-size: clamp(0.68rem, 2.8vw, 0.92rem);
+}
+body.theme-gbc #souvenir-card-title {
+  font-size: clamp(0.46rem, 2.15vw, 0.65rem);
+}
+body.theme-gbc #modal-souvenir .studio-control,
+body.theme-gbc #modal-souvenir .theme-btn-accent {
+  font-size: clamp(0.5rem, 2.1vw, 0.65rem);
+  padding: 0.45rem 0.75rem;
 }
 body.theme-gbc #btn-builders-byte-mobile {
-  font-size: 0.58rem;
+  font-size: 0.35rem;
+  padding-left: 0.45rem;
+  padding-right: 0.45rem;
 }
 
 .shell-gbc {
@@ -280,7 +465,7 @@ body.theme-gbc #btn-builders-byte-mobile {
 .d-pad-v { position: absolute; left: 24px; top: 0; width: 24px; height: 72px; background: #1e293b; border: 2px solid #0f172a; border-radius: 4px; box-shadow: inset 2px 0 4px rgba(255, 255, 255, 0.2), 0 4px 6px rgba(0, 0, 0, 0.5); }
 .speaker-slit { width: 32px; height: 4px; background: #3f6212; border-bottom: 1px solid #bef264; transform: rotate(-30deg); border-radius: 2px; }
 
-/* THEME 4: 14" CRT PHILIPS-STYLE */
+/* THEME 6: 14" CRT PHILIPS-STYLE */
 body.theme-tv {
   --studio-panel-bg: #1c1917;
   --studio-well-bg: #141210;
@@ -310,7 +495,6 @@ body.theme-tv .theme-btn-accent {
   color: #ffffff;
   border: 1px solid #38bdf8;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 3px 6px rgba(0, 0, 0, 0.6);
-  text-transform: uppercase;
 }
 body.theme-tv .theme-header-title {
   font-family: 'VT323', monospace;
@@ -336,105 +520,7 @@ body.theme-tv .theme-header-title {
 .rca-jack-yellow { width: 12px; height: 12px; border-radius: 50%; background: #facc15; border: 2px solid #222; box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.8); }
 .rca-jack-white { width: 12px; height: 12px; border-radius: 50%; background: #ffffff; border: 2px solid #222; box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.8); }
 
-/* THEME 5: 11" LENOVO-STYLE (Dark Charcoal Laptop) */
-body.theme-lenovo {
-  --studio-panel-bg: #272a30;
-  --studio-well-bg: #1c1f24;
-  --studio-control-bg: #343840;
-  --studio-control-hover: #404550;
-  --studio-border: #4e5461;
-  --studio-accent: #cbd5e1;
-  --studio-accent-fg: #0f172a;
-  --studio-accent-border: #f1f5f9;
-  --studio-status-accent: #38bdf8;
-
-  font-family: '"Fira Code"', monospace;
-  background: radial-gradient(circle at 50% 35%, #373b44 0%, #23262c 65%, #16181c 100%);
-  color: #e2e8f0;
-}
-body.theme-lenovo .studio-stage {
-  background: rgba(15, 17, 21, 0.25);
-}
-body.theme-lenovo button,
-body.theme-lenovo select,
-body.theme-lenovo input {
-  font-family: '"Fira Code"', monospace;
-}
-body.theme-lenovo .theme-btn-accent {
-  background: #cbd5e1;
-  color: #0f172a;
-  font-weight: 700;
-  border: 1px solid #f1f5f9;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 2px 8px rgba(0, 0, 0, 0.35);
-}
-body.theme-lenovo .theme-header-title {
-  font-family: '"Fira Code"', monospace;
-  color: #f8fafc;
-  letter-spacing: -0.02em;
-  font-size: clamp(0.88rem, 3.4vw, 1.125rem);
-}
-
-.shell-lenovo {
-  width: clamp(280px, 54vw, 440px);
-  max-width: 100%;
-}
-.lenovo-lid {
-  width: 96%;
-  background: linear-gradient(155deg, #32363f, #22252b 55%, #181a1f);
-  border-radius: 14px 14px 4px 4px;
-  border: 2px solid #121418;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 20px 40px rgba(0, 0, 0, 0.65);
-}
-.lenovo-bezel {
-  width: 100%;
-  background: #121418;
-  border-radius: 8px;
-  border: 2px solid #242830;
-  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.92);
-}
-.lenovo-hinge {
-  width: 84%;
-  height: 6px;
-  background: linear-gradient(180deg, #16181d, #2c3038);
-  border-left: 2px solid #0f1115;
-  border-right: 2px solid #0f1115;
-}
-.lenovo-deck {
-  width: 100%;
-  background: linear-gradient(180deg, #2d3139, #1e2127);
-  border-radius: 4px 4px 14px 14px;
-  border: 2px solid #121418;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 18px 32px rgba(0, 0, 0, 0.75);
-}
-.lenovo-kb-well {
-  background: #111317;
-  border: 1px solid rgba(58, 63, 74, 0.45);
-  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.85);
-}
-.lenovo-key {
-  background: #181a20;
-  color: #e2e8f0;
-  border: 1px solid #0b0c0f;
-  box-shadow: 0 1.5px 0 #08090c, inset 0 1px 0 rgba(255, 255, 255, 0.08);
-}
-.lenovo-trackpoint {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #fb7185, #be123c 70%, #881337);
-  border: 1px solid #4c0519;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
-}
-.lenovo-trackpad {
-  width: clamp(64px, 16vw, 96px);
-  height: 18px;
-  border-radius: 3px;
-  background: #23272f;
-  border: 1px solid #121418;
-  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.65);
-}
-
-/* THEME 6: PSP-STYLE (Unified Pill Silhouette, Piano Black & Silver Rim) */
+/* THEME 7: PSP-STYLE (Unified Pill Silhouette, Piano Black & Silver Rim) */
 body.theme-psp {
   --studio-panel-bg: #111114;
   --studio-well-bg: #08080a;
@@ -570,6 +656,105 @@ body.theme-psp .theme-header-title {
   color: #e4e4e7;
 }
 
+/* THEME 8: 11" LENOVO-STYLE (Dark Charcoal Laptop) */
+body.theme-lenovo {
+  --studio-panel-bg: #272a30;
+  --studio-well-bg: #1c1f24;
+  --studio-control-bg: #343840;
+  --studio-control-hover: #404550;
+  --studio-border: #4e5461;
+  --studio-accent: #cbd5e1;
+  --studio-accent-fg: #0f172a;
+  --studio-accent-border: #f1f5f9;
+  --studio-status-accent: #38bdf8;
+
+  font-family: 'Fira Code', monospace;
+  background: radial-gradient(circle at 50% 35%, #373b44 0%, #23262c 65%, #16181c 100%);
+  color: #e2e8f0;
+}
+body.theme-lenovo .studio-stage {
+  background: rgba(15, 17, 21, 0.25);
+}
+body.theme-lenovo button,
+body.theme-lenovo select,
+body.theme-lenovo input {
+  font-family: 'Fira Code', monospace;
+}
+body.theme-lenovo .theme-btn-accent {
+  background: #cbd5e1;
+  color: #0f172a;
+  font-weight: 700;
+  border: 1px solid #f1f5f9;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+body.theme-lenovo .theme-header-title {
+  font-family: 'Fira Code', monospace;
+  color: #f8fafc;
+  letter-spacing: -0.02em;
+  font-size: clamp(0.72rem, 2.9vw, 1.125rem);
+  white-space: nowrap;
+}
+
+.shell-lenovo {
+  width: clamp(280px, 54vw, 440px);
+  max-width: 100%;
+}
+.lenovo-lid {
+  width: 96%;
+  background: linear-gradient(155deg, #32363f, #22252b 55%, #181a1f);
+  border-radius: 14px 14px 4px 4px;
+  border: 2px solid #121418;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 20px 40px rgba(0, 0, 0, 0.65);
+}
+.lenovo-bezel {
+  width: 100%;
+  background: #121418;
+  border-radius: 8px;
+  border: 2px solid #242830;
+  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.92);
+}
+.lenovo-hinge {
+  width: 84%;
+  height: 6px;
+  background: linear-gradient(180deg, #16181d, #2c3038);
+  border-left: 2px solid #0f1115;
+  border-right: 2px solid #0f1115;
+}
+.lenovo-deck {
+  width: 100%;
+  background: linear-gradient(180deg, #2d3139, #1e2127);
+  border-radius: 4px 4px 14px 14px;
+  border: 2px solid #121418;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 18px 32px rgba(0, 0, 0, 0.75);
+}
+.lenovo-kb-well {
+  background: #111317;
+  border: 1px solid rgba(58, 63, 74, 0.45);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.85);
+}
+.lenovo-key {
+  background: #181a20;
+  color: #e2e8f0;
+  border: 1px solid #0b0c0f;
+  box-shadow: 0 1.5px 0 #08090c, inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+.lenovo-trackpoint {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fb7185, #be123c 70%, #881337);
+  border: 1px solid #4c0519;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+}
+.lenovo-trackpad {
+  width: clamp(64px, 16vw, 96px);
+  height: 18px;
+  border-radius: 3px;
+  background: #23272f;
+  border: 1px solid #121418;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.65);
+}
+
 
 /* FOCUS / FULLSCREEN OVERRIDES */
 #hardware-viewport.focus-mode {
@@ -617,8 +802,8 @@ body.theme-psp .theme-header-title {
   border-radius: 0 !important;
   background: transparent !important;
   box-shadow: none !important;
-  width: auto !important;
-  height: 100% !important;
+  padding: 0 !important;
+  aspect-ratio: 1 / 1 !important;
   max-width: 100% !important;
   max-height: 100% !important;
 }
@@ -626,8 +811,7 @@ body.theme-psp .theme-header-title {
   border: 1px solid var(--studio-border) !important;
   border-radius: 0.5rem !important;
   box-shadow: none !important;
-  width: auto !important;
-  height: 100% !important;
+  aspect-ratio: 1 / 1 !important;
   max-width: 100% !important;
   max-height: 100% !important;
 }
