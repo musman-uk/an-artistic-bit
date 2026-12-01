@@ -366,12 +366,14 @@ body.theme-gbc select,
 body.theme-gbc input {
   font-family: 'Press Start 2P', monospace;
 }
-body.theme-gbc #select-theme {
+body.theme-gbc #select-theme-btn,
+body.theme-gbc #theme-menu button {
   font-size: clamp(0.35rem, 2.15vw, 0.65rem);
   padding-left: 0.4rem;
   padding-right: 0.4rem;
 }
-body.theme-gbc #select-preset-palette {
+body.theme-gbc #select-preset-palette-btn,
+body.theme-gbc #palette-menu button {
   font-size: 0.52rem;
 }
 body.theme-gbc aside label,
