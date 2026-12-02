@@ -17,11 +17,13 @@ export class PhysicsEngine {
 
     // Bottom-up scan to prevent double-falling in a single tick
     for (let y = state.gridSize - 2; y >= 0; y--) {
-      // Alternate scan direction per row to eliminate right-side piling bias
-      const xIndices = Array.from({ length: state.gridSize }, (_, i) => i);
-      if (Math.random() < 0.5) xIndices.reverse();
+      // Alternate horizontal scan direction per row to eliminate right-side piling bias
+      const leftToRight = Math.random() < 0.5;
+      const startX = leftToRight ? 0 : state.gridSize - 1;
+      const endX = leftToRight ? state.gridSize : -1;
+      const stepX = leftToRight ? 1 : -1;
 
-      for (const x of xIndices) {
+      for (let x = startX; x !== endX; x += stepX) {
         const current = state.grid[y][x];
         if (!current) continue;
 

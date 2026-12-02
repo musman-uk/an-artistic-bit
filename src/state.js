@@ -1,11 +1,12 @@
 const STORAGE_KEY = 'an_artistic_bit_state_v1';
 export const FREEHAND_RESOLUTION = 256;
 
+const VALID_THEMES = ['day', 'night', 'cyber', 'pastel', 'gbc', 'tv', 'psp', 'lenovo'];
+
 export class AppState {
   constructor() {
     this.gridSize = FREEHAND_RESOLUTION;
     this.lastGridResolution = 32;
-    this.currentMode = 'studio';
     this.currentTool = 'pencil'; // 'pencil' | 'line' | 'bucket' | 'eraser'
     this.currentBehavior = 'off'; // 'off' | 'sand' | 'glitch' | 'ember' | 'wave'
     this.symmetryMode = 'off'; // 'off' | 'x' | 'y' | 'quad'
@@ -168,23 +169,9 @@ export class AppState {
       this.gridSize = data.gridSize;
       this.lastGridResolution = [16, 32, 48].includes(data.lastGridResolution) ? data.lastGridResolution : 32;
       this.showGridlines = typeof data.showGridlines === 'boolean' ? data.showGridlines : false;
-
-      let resolvedTheme = data.activeTheme || 'night';
-      if (resolvedTheme === 'midnight') resolvedTheme = 'night';
-      if (resolvedTheme === 'workstation') resolvedTheme = 'lenovo';
-      this.activeTheme = resolvedTheme;
-
-      let resolvedPalette = data.activePalette || this.activeTheme;
-      if (resolvedPalette === 'midnight') resolvedPalette = 'night';
-      if (resolvedPalette === 'monochrome') resolvedPalette = 'cyber';
-      if (resolvedPalette === 'arcade') resolvedPalette = 'tv';
-      if (resolvedPalette === 'office') resolvedPalette = 'lenovo';
-      this.activePalette = resolvedPalette;
-
-      const legacyCustomTheme = ['cyber', 'pastel', 'gbc', 'tv', 'lenovo', 'psp', 'workstation'].includes(data.activeTheme);
-      this.hasCustomTheme = typeof data.hasCustomTheme === 'boolean'
-        ? data.hasCustomTheme
-        : legacyCustomTheme;
+      this.activeTheme = VALID_THEMES.includes(data.activeTheme) ? data.activeTheme : 'night';
+      this.activePalette = VALID_THEMES.includes(data.activePalette) ? data.activePalette : this.activeTheme;
+      this.hasCustomTheme = Boolean(data.hasCustomTheme);
 
       const isValidHex = typeof data.currentColor === 'string' && /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(data.currentColor);
       this.currentColor = isValidHex ? data.currentColor : '#6366f1';
