@@ -78,11 +78,49 @@ canvas {
     background-color: var(--studio-well-bg);
   }
 }
+#theme-menu button:not(.studio-chip-active):active,
+#palette-menu button:not(.studio-chip-active):active {
+  background-color: var(--studio-well-bg);
+}
 #theme-menu button:not(.studio-chip-active):focus-visible,
 #palette-menu button:not(.studio-chip-active):focus-visible {
   background-color: var(--studio-well-bg);
   outline: none;
 }
+
+/* FLUID VIEWPORT & LANDSCAPE FALLBACKS */
+aside {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  min-height: 0;
+}
+#cp-sv-square {
+  height: clamp(5.5rem, 22dvh, 8rem);
+}
+#theme-menu,
+#palette-menu {
+  max-height: min(16rem, calc(100dvh - 4rem));
+}
+@media (max-height: 500px) {
+  header {
+    padding-top: 0.35rem;
+    padding-bottom: 0.35rem;
+  }
+  [data-sidebar-section] {
+    padding-top: 0.4rem;
+    padding-bottom: 0.4rem;
+  }
+  #palette-menu,
+  #popover-color-picker {
+    top: auto !important;
+    bottom: 100% !important;
+    margin-top: 0 !important;
+    margin-bottom: 0.375rem !important;
+    max-height: calc(100dvh - 3.5rem);
+    overflow-y: auto;
+  }
+}
+
 .studio-accent-text {
   color: var(--studio-status-accent, #a3e635);
 }
