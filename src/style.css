@@ -860,6 +860,6 @@ body.theme-lenovo .theme-header-title {
 .focus-mode .lenovo-deck,
 .focus-mode .psp-bottom-bar,
 .focus-mode .action-dock,
-.focus-mode .status-bar-el {
+#hardware-viewport.focus-mode + .status-bar-el {
   display: none !important;
 }

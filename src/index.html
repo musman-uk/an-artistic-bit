@@ -65,7 +65,8 @@
             var initialPalette = resolvedPalette || presetMap[theme] || 'night';
             palette = palettes[initialPalette] ? initialPalette : 'night';
 
-            color = (typeof data.currentColor === 'string' && data.currentColor)
+            var isValidHex = typeof data.currentColor === 'string' && /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(data.currentColor);
+            color = isValidHex
               ? data.currentColor
               : palettes[palette][0];
 
@@ -401,285 +402,287 @@
 
     </aside>
 
-    <!-- CENTER VIEWPORT (CANVAS-FIRST ON MOBILE) -->
-    <section class="order-1 md:order-2 flex-1 min-w-0 min-h-[260px] md:min-h-0 flex flex-col items-center px-3 py-4 lg:p-8 relative overflow-y-auto studio-stage" id="hardware-viewport">
-      
-      <div class="my-auto w-full flex flex-col items-center justify-center">
+    <!-- RIGHT WORKSPACE COLUMN (CANVAS-FIRST ON MOBILE) -->
+    <div class="order-1 md:order-2 flex-1 min-w-0 min-h-[260px] md:min-h-0 flex flex-col studio-stage">
+      <section class="flex-1 min-h-0 flex flex-col items-center px-3 py-4 lg:p-8 relative overflow-y-auto" id="hardware-viewport">
+        
+        <div class="my-auto w-full flex flex-col items-center justify-center">
 
-        <!-- TIER 1 — STUDIO DESK THEMES: DAY / NIGHT / CYBER / PASTEL -->
-        <div id="shell-studio" class="studio-shell-box aspect-square flex flex-col items-center justify-center p-2.5 lg:p-3.5 studio-frame rounded-xl shadow-2xl relative canvas-container crt-screen-wrapper">
-          <div class="screen-glare"></div>
-          <canvas id="canvas-studio" class="w-full h-full object-contain rounded-lg studio-canvas-well"></canvas>
-        </div>
+          <!-- TIER 1 — STUDIO DESK THEMES: DAY / NIGHT / CYBER / PASTEL -->
+          <div id="shell-studio" class="studio-shell-box aspect-square flex flex-col items-center justify-center p-2.5 lg:p-3.5 studio-frame rounded-xl shadow-2xl relative canvas-container crt-screen-wrapper">
+            <div class="screen-glare"></div>
+            <canvas id="canvas-studio" class="w-full h-full object-contain rounded-lg studio-canvas-well"></canvas>
+          </div>
 
-        <!-- TIER 2 — GAME BOY COLOR-STYLE (Purely Decorative Shell) -->
-        <div id="shell-gbc" class="shell-gbc p-2 lg:p-4 flex flex-col items-center justify-between relative shadow-2xl max-w-full">
-          <div class="bezel-gbc p-2 lg:p-3 w-full flex flex-col items-center relative">
-            <div class="shell-hardware-el w-full flex items-center justify-start text-[10px] font-pixel text-slate-400 mb-1 lg:mb-1.5 px-1" aria-hidden="true">
-              <div class="flex items-center space-x-1.5">
-                <span class="w-2 h-2 rounded-full bg-rose-500 inline-block animate-pulse"></span>
-                <span class="text-[8px] text-rose-400 font-bold">POWER</span>
+          <!-- TIER 2 — GAME BOY COLOR-STYLE (Purely Decorative Shell) -->
+          <div id="shell-gbc" class="shell-gbc p-2 lg:p-4 flex flex-col items-center justify-between relative shadow-2xl max-w-full">
+            <div class="bezel-gbc p-2 lg:p-3 w-full flex flex-col items-center relative">
+              <div class="shell-hardware-el w-full flex items-center justify-start text-[10px] font-pixel text-slate-400 mb-1 lg:mb-1.5 px-1" aria-hidden="true">
+                <div class="flex items-center space-x-1.5">
+                  <span class="w-2 h-2 rounded-full bg-rose-500 inline-block animate-pulse"></span>
+                  <span class="text-[8px] text-rose-400 font-bold">POWER</span>
+                </div>
+              </div>
+
+              <div class="canvas-container crt-screen-wrapper hw-screen-box relative aspect-square flex items-center justify-center bg-stone-900 rounded-lg border-2 border-slate-950 overflow-hidden shadow-inner">
+                <div class="screen-glare"></div>
+                <canvas id="canvas-gbc" class="w-full h-full object-contain"></canvas>
               </div>
             </div>
 
-            <div class="canvas-container crt-screen-wrapper hw-screen-box relative aspect-square flex items-center justify-center bg-stone-900 rounded-lg border-2 border-slate-950 overflow-hidden shadow-inner">
-              <div class="screen-glare"></div>
-              <canvas id="canvas-gbc" class="w-full h-full object-contain"></canvas>
-            </div>
-          </div>
-
-          <div class="shell-hardware-el w-full mt-1.5 lg:mt-3 flex items-center justify-between px-2 hardware-controls-overlay pointer-events-none" aria-hidden="true">
-            <div class="d-pad">
-              <div class="d-pad-h"></div>
-              <div class="d-pad-v"></div>
-            </div>
-
-            <div class="flex space-x-2.5 lg:space-x-3 transform -rotate-12">
-              <div class="w-7 h-7 lg:w-9 lg:h-9 rounded-full bg-pink-600 border-2 border-pink-900 shadow-lg flex items-center justify-center text-white text-[9px] lg:text-[10px] font-bold">B</div>
-              <div class="w-7 h-7 lg:w-9 lg:h-9 rounded-full bg-pink-600 border-2 border-pink-900 shadow-lg -mt-1.5 lg:-mt-2 flex items-center justify-center text-white text-[9px] lg:text-[10px] font-bold">A</div>
-            </div>
-          </div>
-
-          <div class="shell-hardware-el w-full mt-1.5 lg:mt-3 flex items-center justify-between px-3 lg:px-6 pointer-events-none" aria-hidden="true">
-            <div class="flex space-x-2 transform -rotate-12">
-              <div class="w-7 lg:w-8 h-2.5 lg:h-3 rounded-full bg-slate-700 border border-slate-900 shadow flex items-center justify-center text-[6px] lg:text-[7px] font-pixel text-slate-300">SELECT</div>
-              <div class="w-7 lg:w-8 h-2.5 lg:h-3 rounded-full bg-slate-700 border border-slate-900 shadow flex items-center justify-center text-[6px] lg:text-[7px] font-pixel text-slate-300">START</div>
-            </div>
-            <div class="flex space-x-1.5">
-              <div class="speaker-slit"></div>
-              <div class="speaker-slit"></div>
-              <div class="speaker-slit"></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- TIER 2 — 14" CRT PHILIPS-STYLE (Purely Decorative Shell) -->
-        <div id="shell-tv" class="shell-tv p-2 lg:p-5 flex flex-col items-center justify-between relative shadow-2xl max-w-full">
-          <div class="shell-hardware-el w-full flex items-center justify-end px-2.5 lg:px-3 pb-1 lg:pb-2 font-mono pointer-events-none" aria-hidden="true">
-            <div class="flex items-center space-x-2">
-              <span class="text-[8px] lg:text-[9px] font-bold text-zinc-100 drop-shadow-sm">POWER</span>
-              <span class="w-3 h-3 lg:w-3.5 lg:h-3.5 rounded-full bg-emerald-500 border border-slate-900 shadow-sm animate-pulse inline-block"></span>
-            </div>
-          </div>
-
-          <div class="tv-screen-bezel p-1.5 lg:p-4 w-full flex flex-col items-center relative">
-            <div class="shell-hardware-el w-full flex items-center justify-between text-[10px] lg:text-[12px] font-osd text-emerald-400 mb-0.5 lg:mb-1 px-1 lg:px-2" aria-hidden="true">
-              <span class="font-bold tracking-wider">CH 03 // AV-1</span>
-              <span class="opacity-80">14" TUBE 4:3</span>
-            </div>
-
-            <div class="canvas-container crt-screen-wrapper hw-screen-box relative aspect-square flex items-center justify-center bg-stone-950 rounded-2xl border-2 border-stone-800 overflow-hidden shadow-inner">
-              <div class="screen-glare"></div>
-              <canvas id="canvas-tv" class="w-full h-full object-contain"></canvas>
-            </div>
-          </div>
-
-          <div class="shell-hardware-el w-full mt-1.5 lg:mt-2 p-1.5 lg:p-2.5 bg-slate-300/80 rounded-2xl border border-slate-400 shadow-inner flex flex-nowrap items-center justify-between gap-1.5 lg:gap-2 pointer-events-none" aria-hidden="true">
-            <div class="w-24 flex-col space-y-1 py-1 px-1 hidden lg:flex">
-              <div class="tv-speaker-slot"></div>
-              <div class="tv-speaker-slot"></div>
-              <div class="tv-speaker-slot"></div>
-              <div class="tv-speaker-slot"></div>
-            </div>
-
-            <div class="flex flex-nowrap justify-center items-center gap-1 lg:gap-1.5 font-osd">
-              <span class="px-1.5 lg:px-2 py-0.5 lg:py-1 bg-slate-700 text-white rounded text-[9px] lg:text-[11px] font-bold border border-slate-900 shadow">MENU</span>
-              <span class="px-1.5 lg:px-2 py-0.5 lg:py-1 bg-slate-700 text-white rounded text-[9px] lg:text-[11px] font-bold border border-slate-900 shadow">P/CH-</span>
-              <span class="px-1.5 lg:px-2 py-0.5 lg:py-1 bg-slate-700 text-white rounded text-[9px] lg:text-[11px] font-bold border border-slate-900 shadow">P/CH+</span>
-              <span class="px-1.5 lg:px-2 py-0.5 lg:py-1 bg-slate-700 text-white rounded text-[9px] lg:text-[11px] font-bold border border-slate-900 shadow">VOL-</span>
-              <span class="px-1.5 lg:px-2 py-0.5 lg:py-1 bg-slate-700 text-white rounded text-[9px] lg:text-[11px] font-bold border border-slate-900 shadow">VOL+</span>
-            </div>
-
-            <div class="flex items-center space-x-2 lg:space-x-3 shrink-0">
-              <div class="flex items-center space-x-1 lg:space-x-1.5 bg-slate-400/50 p-1 rounded-lg border border-slate-400">
-                <div class="rca-jack-yellow"></div>
-                <div class="rca-jack-white"></div>
+            <div class="shell-hardware-el w-full mt-1.5 lg:mt-3 flex items-center justify-between px-2 hardware-controls-overlay pointer-events-none" aria-hidden="true">
+              <div class="d-pad">
+                <div class="d-pad-h"></div>
+                <div class="d-pad-v"></div>
               </div>
 
+              <div class="flex space-x-2.5 lg:space-x-3 transform -rotate-12">
+                <div class="w-7 h-7 lg:w-9 lg:h-9 rounded-full bg-pink-600 border-2 border-pink-900 shadow-lg flex items-center justify-center text-white text-[9px] lg:text-[10px] font-bold">B</div>
+                <div class="w-7 h-7 lg:w-9 lg:h-9 rounded-full bg-pink-600 border-2 border-pink-900 shadow-lg -mt-1.5 lg:-mt-2 flex items-center justify-center text-white text-[9px] lg:text-[10px] font-bold">A</div>
+              </div>
+            </div>
+
+            <div class="shell-hardware-el w-full mt-1.5 lg:mt-3 flex items-center justify-between px-3 lg:px-6 pointer-events-none" aria-hidden="true">
+              <div class="flex space-x-2 transform -rotate-12">
+                <div class="w-7 lg:w-8 h-2.5 lg:h-3 rounded-full bg-slate-700 border border-slate-900 shadow flex items-center justify-center text-[6px] lg:text-[7px] font-pixel text-slate-300">SELECT</div>
+                <div class="w-7 lg:w-8 h-2.5 lg:h-3 rounded-full bg-slate-700 border border-slate-900 shadow flex items-center justify-center text-[6px] lg:text-[7px] font-pixel text-slate-300">START</div>
+              </div>
+              <div class="flex space-x-1.5">
+                <div class="speaker-slit"></div>
+                <div class="speaker-slit"></div>
+                <div class="speaker-slit"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TIER 2 — 14" CRT PHILIPS-STYLE (Purely Decorative Shell) -->
+          <div id="shell-tv" class="shell-tv p-2 lg:p-5 flex flex-col items-center justify-between relative shadow-2xl max-w-full">
+            <div class="shell-hardware-el w-full flex items-center justify-end px-2.5 lg:px-3 pb-1 lg:pb-2 font-mono pointer-events-none" aria-hidden="true">
+              <div class="flex items-center space-x-2">
+                <span class="text-[8px] lg:text-[9px] font-bold text-zinc-100 drop-shadow-sm">POWER</span>
+                <span class="w-3 h-3 lg:w-3.5 lg:h-3.5 rounded-full bg-emerald-500 border border-slate-900 shadow-sm animate-pulse inline-block"></span>
+              </div>
+            </div>
+
+            <div class="tv-screen-bezel p-1.5 lg:p-4 w-full flex flex-col items-center relative">
+              <div class="shell-hardware-el w-full flex items-center justify-between text-[10px] lg:text-[12px] font-osd text-emerald-400 mb-0.5 lg:mb-1 px-1 lg:px-2" aria-hidden="true">
+                <span class="font-bold tracking-wider">CH 03 // AV-1</span>
+                <span class="opacity-80">14" TUBE 4:3</span>
+              </div>
+
+              <div class="canvas-container crt-screen-wrapper hw-screen-box relative aspect-square flex items-center justify-center bg-stone-950 rounded-2xl border-2 border-stone-800 overflow-hidden shadow-inner">
+                <div class="screen-glare"></div>
+                <canvas id="canvas-tv" class="w-full h-full object-contain"></canvas>
+              </div>
+            </div>
+
+            <div class="shell-hardware-el w-full mt-1.5 lg:mt-2 p-1.5 lg:p-2.5 bg-slate-300/80 rounded-2xl border border-slate-400 shadow-inner flex flex-nowrap items-center justify-between gap-1.5 lg:gap-2 pointer-events-none" aria-hidden="true">
               <div class="w-24 flex-col space-y-1 py-1 px-1 hidden lg:flex">
                 <div class="tv-speaker-slot"></div>
                 <div class="tv-speaker-slot"></div>
                 <div class="tv-speaker-slot"></div>
                 <div class="tv-speaker-slot"></div>
               </div>
-            </div>
-          </div>
-        </div>
 
-        <!-- TIER 2 — 11" LENOVO-STYLE (Dark Charcoal Laptop Shell) -->
-        <div id="shell-lenovo" class="shell-lenovo flex flex-col items-center relative max-w-full">
-          <!-- Laptop Lid / Screen Assembly -->
-          <div class="lenovo-lid p-2 lg:p-3.5 flex flex-col items-center shadow-2xl">
-            <div class="lenovo-bezel w-full p-2 lg:p-3 flex flex-col items-center relative">
-              <div class="shell-hardware-el w-full flex items-center justify-center mb-1 lg:mb-1.5 px-1" aria-hidden="true">
-                <span class="w-1.5 h-1.5 rounded-full bg-slate-500 inline-block"></span>
+              <div class="flex flex-nowrap justify-center items-center gap-1 lg:gap-1.5 font-osd">
+                <span class="px-1.5 lg:px-2 py-0.5 lg:py-1 bg-slate-700 text-white rounded text-[9px] lg:text-[11px] font-bold border border-slate-900 shadow">MENU</span>
+                <span class="px-1.5 lg:px-2 py-0.5 lg:py-1 bg-slate-700 text-white rounded text-[9px] lg:text-[11px] font-bold border border-slate-900 shadow">P/CH-</span>
+                <span class="px-1.5 lg:px-2 py-0.5 lg:py-1 bg-slate-700 text-white rounded text-[9px] lg:text-[11px] font-bold border border-slate-900 shadow">P/CH+</span>
+                <span class="px-1.5 lg:px-2 py-0.5 lg:py-1 bg-slate-700 text-white rounded text-[9px] lg:text-[11px] font-bold border border-slate-900 shadow">VOL-</span>
+                <span class="px-1.5 lg:px-2 py-0.5 lg:py-1 bg-slate-700 text-white rounded text-[9px] lg:text-[11px] font-bold border border-slate-900 shadow">VOL+</span>
               </div>
 
-              <div class="canvas-container crt-screen-wrapper hw-screen-box relative aspect-square flex items-center justify-center bg-slate-950 rounded border border-slate-800 overflow-hidden shadow-inner">
-                <div class="screen-glare"></div>
-                <canvas id="canvas-lenovo" class="w-full h-full object-contain"></canvas>
-              </div>
+              <div class="flex items-center space-x-2 lg:space-x-3 shrink-0">
+                <div class="flex items-center space-x-1 lg:space-x-1.5 bg-slate-400/50 p-1 rounded-lg border border-slate-400">
+                  <div class="rca-jack-yellow"></div>
+                  <div class="rca-jack-white"></div>
+                </div>
 
-              <div class="shell-hardware-el w-full mt-1 lg:mt-1.5 flex items-center justify-end px-1" aria-hidden="true">
-                <div class="flex items-center space-x-1.5">
-                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                  <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                <div class="w-24 flex-col space-y-1 py-1 px-1 hidden lg:flex">
+                  <div class="tv-speaker-slot"></div>
+                  <div class="tv-speaker-slot"></div>
+                  <div class="tv-speaker-slot"></div>
+                  <div class="tv-speaker-slot"></div>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- Hinge -->
-          <div class="shell-hardware-el lenovo-hinge" aria-hidden="true"></div>
-
-          <!-- Dark-Grey Chiclet Keyboard & Trackpad Deck (Purely Decorative) -->
-          <div class="shell-hardware-el lenovo-deck w-full p-1.5 lg:p-3 flex flex-col items-center space-y-1.5 lg:space-y-2 shadow-xl font-code pointer-events-none" aria-hidden="true">
-            <!-- Recessed Keyboard Well -->
-            <div class="lenovo-kb-well w-full p-1 lg:p-1.5 rounded space-y-1">
-              <!-- Row 1: Top Chiclet Keys -->
-              <div class="grid grid-cols-12 gap-0.5 lg:gap-1">
-                <span class="lenovo-key h-1.5 lg:h-2.5 rounded-[2px]"></span>
-                <span class="lenovo-key h-1.5 lg:h-2.5 rounded-[2px]"></span>
-                <span class="lenovo-key h-1.5 lg:h-2.5 rounded-[2px]"></span>
-                <span class="lenovo-key h-1.5 lg:h-2.5 rounded-[2px]"></span>
-                <span class="lenovo-key h-1.5 lg:h-2.5 rounded-[2px]"></span>
-                <span class="lenovo-key h-1.5 lg:h-2.5 rounded-[2px]"></span>
-                <span class="lenovo-key h-1.5 lg:h-2.5 rounded-[2px]"></span>
-                <span class="lenovo-key h-1.5 lg:h-2.5 rounded-[2px]"></span>
-                <span class="lenovo-key h-1.5 lg:h-2.5 rounded-[2px]"></span>
-                <span class="lenovo-key h-1.5 lg:h-2.5 rounded-[2px]"></span>
-                <span class="lenovo-key h-1.5 lg:h-2.5 rounded-[2px]"></span>
-                <span class="lenovo-key h-1.5 lg:h-2.5 rounded-[2px]"></span>
-              </div>
-
-              <!-- Row 2: Home Row with Integrated Red TrackPoint (Slightly Left of Center) -->
-              <div class="flex items-center gap-0.5 lg:gap-1 px-1">
-                <span class="lenovo-key flex-1 h-1.5 lg:h-2.5 rounded-[2px]"></span>
-                <span class="lenovo-key flex-1 h-1.5 lg:h-2.5 rounded-[2px]"></span>
-                <span class="lenovo-key flex-1 h-1.5 lg:h-2.5 rounded-[2px]"></span>
-                <span class="lenovo-key flex-1 h-1.5 lg:h-2.5 rounded-[2px]"></span>
-                <span class="lenovo-trackpoint shrink-0 mx-0.5" title="TrackPoint"></span>
-                <span class="lenovo-key flex-1 h-1.5 lg:h-2.5 rounded-[2px]"></span>
-                <span class="lenovo-key flex-1 h-1.5 lg:h-2.5 rounded-[2px]"></span>
-                <span class="lenovo-key flex-1 h-1.5 lg:h-2.5 rounded-[2px]"></span>
-                <span class="lenovo-key flex-1 h-1.5 lg:h-2.5 rounded-[2px]"></span>
-                <span class="lenovo-key flex-1 h-1.5 lg:h-2.5 rounded-[2px]"></span>
-                <span class="lenovo-key flex-1 h-1.5 lg:h-2.5 rounded-[2px]"></span>
-              </div>
-
-              <!-- Row 3: Bottom Row + Spacebar -->
-              <div class="flex items-center gap-0.5 lg:gap-1">
-                <span class="lenovo-key flex-1 h-1.5 lg:h-2.5 rounded-[2px]"></span>
-                <span class="lenovo-key flex-1 h-1.5 lg:h-2.5 rounded-[2px]"></span>
-                <span class="lenovo-key flex-1 h-1.5 lg:h-2.5 rounded-[2px]"></span>
-                <span class="lenovo-key flex-[4] h-1.5 lg:h-2.5 rounded-[2px]"></span>
-                <span class="lenovo-key flex-1 h-1.5 lg:h-2.5 rounded-[2px]"></span>
-                <span class="lenovo-key flex-1 h-1.5 lg:h-2.5 rounded-[2px]"></span>
-                <span class="lenovo-key flex-1 h-1.5 lg:h-2.5 rounded-[2px]"></span>
-              </div>
-            </div>
-
-            <!-- Palm Rest: TrackPoint Click Strip & Recessed Trackpad Aligned Beneath TrackPoint -->
-            <div class="w-full flex items-center justify-start">
-              <div class="w-[80%] flex flex-col items-center space-y-0.5 lg:space-y-1">
-                <div class="flex space-x-1">
-                  <span class="w-6 lg:w-8 h-1 lg:h-1.5 rounded-sm bg-[#16181d] border border-[#3a3f4a]/50"></span>
-                  <span class="w-2.5 lg:w-3 h-1 lg:h-1.5 rounded-sm bg-rose-600"></span>
-                  <span class="w-6 lg:w-8 h-1 lg:h-1.5 rounded-sm bg-[#16181d] border border-[#3a3f4a]/50"></span>
+          <!-- TIER 2 — 11" LENOVO-STYLE (Dark Charcoal Laptop Shell) -->
+          <div id="shell-lenovo" class="shell-lenovo flex flex-col items-center relative max-w-full">
+            <!-- Laptop Lid / Screen Assembly -->
+            <div class="lenovo-lid p-2 lg:p-3.5 flex flex-col items-center shadow-2xl">
+              <div class="lenovo-bezel w-full p-2 lg:p-3 flex flex-col items-center relative">
+                <div class="shell-hardware-el w-full flex items-center justify-center mb-1 lg:mb-1.5 px-1" aria-hidden="true">
+                  <span class="w-1.5 h-1.5 rounded-full bg-slate-500 inline-block"></span>
                 </div>
-                <div class="lenovo-trackpad"></div>
-              </div>
-            </div>
-          </div>
-        </div>
 
-        <!-- TIER 2 — PSP-STYLE (Unified Pill Silhouette with Integrated Bottom Controls) -->
-        <div id="shell-psp" class="shell-psp flex flex-col items-center justify-center relative max-w-full">
-          <div class="psp-body w-full py-2.5 lg:py-4 flex items-center justify-between relative">
-            
-            <!-- Left Grip & Directional Controls -->
-            <div class="shell-hardware-el flex flex-col items-center justify-center space-y-2 lg:space-y-3.5 shrink-0 pointer-events-none" aria-hidden="true">
-              <div class="psp-dpad">
-                <span class="psp-dpad-btn psp-up"><i class="fa-solid fa-caret-up text-[8px] lg:text-[9px]"></i></span>
-                <span class="psp-dpad-btn psp-down"><i class="fa-solid fa-caret-down text-[8px] lg:text-[9px]"></i></span>
-                <span class="psp-dpad-btn psp-left"><i class="fa-solid fa-caret-left text-[8px] lg:text-[9px]"></i></span>
-                <span class="psp-dpad-btn psp-right"><i class="fa-solid fa-caret-right text-[8px] lg:text-[9px]"></i></span>
-                <div class="psp-dpad-center"></div>
-              </div>
-              <div class="psp-analog"></div>
-            </div>
-
-            <!-- Center Screen Bezel + Flush Integrated Control Bar -->
-            <div class="psp-center-unit flex flex-col items-center justify-center relative shrink-0">
-              <div class="psp-screen-bezel p-1.5 lg:p-3 flex flex-col items-center justify-center relative">
-                <div class="canvas-container crt-screen-wrapper hw-screen-box relative aspect-square flex items-center justify-center bg-black rounded border border-zinc-800 overflow-hidden shadow-inner">
+                <div class="canvas-container crt-screen-wrapper hw-screen-box relative aspect-square flex items-center justify-center bg-slate-950 rounded border border-slate-800 overflow-hidden shadow-inner">
                   <div class="screen-glare"></div>
-                  <canvas id="canvas-psp" class="w-full h-full object-contain"></canvas>
+                  <canvas id="canvas-lenovo" class="w-full h-full object-contain"></canvas>
                 </div>
-              </div>
 
-              <!-- Flush Attached Bottom Control Bar -->
-              <div class="shell-hardware-el psp-bottom-bar w-full px-2 lg:px-3 py-1 lg:py-1.5 flex items-center justify-between text-[7px] lg:text-[8px] font-code text-zinc-300 pointer-events-none" aria-hidden="true">
-                <div class="flex items-center space-x-1 lg:space-x-1.5">
-                  <span class="psp-pill-btn">DISP</span>
-                  <span class="psp-pill-btn">MUTE</span>
-                </div>
-                <div class="flex items-center space-x-1 lg:space-x-1.5">
-                  <span class="psp-pill-btn">SELECT</span>
-                  <span class="psp-pill-btn">START</span>
+                <div class="shell-hardware-el w-full mt-1 lg:mt-1.5 flex items-center justify-end px-1" aria-hidden="true">
+                  <div class="flex items-center space-x-1.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                  </div>
                 </div>
               </div>
             </div>
 
-            <!-- Right Grip & Face Buttons -->
-            <div class="shell-hardware-el flex flex-col items-center justify-center space-y-2 lg:space-y-3.5 shrink-0 pointer-events-none" aria-hidden="true">
-              <div class="psp-face-cluster">
-                <span class="psp-face-btn psp-btn-top">•</span>
-                <span class="psp-face-btn psp-btn-right">•</span>
-                <span class="psp-face-btn psp-btn-bottom">•</span>
-                <span class="psp-face-btn psp-btn-left">•</span>
+            <!-- Hinge -->
+            <div class="shell-hardware-el lenovo-hinge" aria-hidden="true"></div>
+
+            <!-- Dark-Grey Chiclet Keyboard & Trackpad Deck (Purely Decorative) -->
+            <div class="shell-hardware-el lenovo-deck w-full p-1.5 lg:p-3 flex flex-col items-center space-y-1.5 lg:space-y-2 shadow-xl font-code pointer-events-none" aria-hidden="true">
+              <!-- Recessed Keyboard Well -->
+              <div class="lenovo-kb-well w-full p-1 lg:p-1.5 rounded space-y-1">
+                <!-- Row 1: Top Chiclet Keys -->
+                <div class="grid grid-cols-12 gap-0.5 lg:gap-1">
+                  <span class="lenovo-key h-1.5 lg:h-2.5 rounded-[2px]"></span>
+                  <span class="lenovo-key h-1.5 lg:h-2.5 rounded-[2px]"></span>
+                  <span class="lenovo-key h-1.5 lg:h-2.5 rounded-[2px]"></span>
+                  <span class="lenovo-key h-1.5 lg:h-2.5 rounded-[2px]"></span>
+                  <span class="lenovo-key h-1.5 lg:h-2.5 rounded-[2px]"></span>
+                  <span class="lenovo-key h-1.5 lg:h-2.5 rounded-[2px]"></span>
+                  <span class="lenovo-key h-1.5 lg:h-2.5 rounded-[2px]"></span>
+                  <span class="lenovo-key h-1.5 lg:h-2.5 rounded-[2px]"></span>
+                  <span class="lenovo-key h-1.5 lg:h-2.5 rounded-[2px]"></span>
+                  <span class="lenovo-key h-1.5 lg:h-2.5 rounded-[2px]"></span>
+                  <span class="lenovo-key h-1.5 lg:h-2.5 rounded-[2px]"></span>
+                  <span class="lenovo-key h-1.5 lg:h-2.5 rounded-[2px]"></span>
+                </div>
+
+                <!-- Row 2: Home Row with Integrated Red TrackPoint (Slightly Left of Center) -->
+                <div class="flex items-center gap-0.5 lg:gap-1 px-1">
+                  <span class="lenovo-key flex-1 h-1.5 lg:h-2.5 rounded-[2px]"></span>
+                  <span class="lenovo-key flex-1 h-1.5 lg:h-2.5 rounded-[2px]"></span>
+                  <span class="lenovo-key flex-1 h-1.5 lg:h-2.5 rounded-[2px]"></span>
+                  <span class="lenovo-key flex-1 h-1.5 lg:h-2.5 rounded-[2px]"></span>
+                  <span class="lenovo-trackpoint shrink-0 mx-0.5" title="TrackPoint"></span>
+                  <span class="lenovo-key flex-1 h-1.5 lg:h-2.5 rounded-[2px]"></span>
+                  <span class="lenovo-key flex-1 h-1.5 lg:h-2.5 rounded-[2px]"></span>
+                  <span class="lenovo-key flex-1 h-1.5 lg:h-2.5 rounded-[2px]"></span>
+                  <span class="lenovo-key flex-1 h-1.5 lg:h-2.5 rounded-[2px]"></span>
+                  <span class="lenovo-key flex-1 h-1.5 lg:h-2.5 rounded-[2px]"></span>
+                  <span class="lenovo-key flex-1 h-1.5 lg:h-2.5 rounded-[2px]"></span>
+                </div>
+
+                <!-- Row 3: Bottom Row + Spacebar -->
+                <div class="flex items-center gap-0.5 lg:gap-1">
+                  <span class="lenovo-key flex-1 h-1.5 lg:h-2.5 rounded-[2px]"></span>
+                  <span class="lenovo-key flex-1 h-1.5 lg:h-2.5 rounded-[2px]"></span>
+                  <span class="lenovo-key flex-1 h-1.5 lg:h-2.5 rounded-[2px]"></span>
+                  <span class="lenovo-key flex-[4] h-1.5 lg:h-2.5 rounded-[2px]"></span>
+                  <span class="lenovo-key flex-1 h-1.5 lg:h-2.5 rounded-[2px]"></span>
+                  <span class="lenovo-key flex-1 h-1.5 lg:h-2.5 rounded-[2px]"></span>
+                  <span class="lenovo-key flex-1 h-1.5 lg:h-2.5 rounded-[2px]"></span>
+                </div>
               </div>
 
-              <!-- Power / Hold Status LEDs -->
-              <div class="flex items-center space-x-1.5 lg:space-x-2 pt-0.5 lg:pt-1">
-                <div class="flex items-center space-x-1">
-                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                  <span class="text-[7px] font-code text-zinc-400">PWR</span>
-                </div>
-                <div class="flex items-center space-x-1">
-                  <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
-                  <span class="text-[7px] font-code text-zinc-400">MEM</span>
+              <!-- Palm Rest: TrackPoint Click Strip & Recessed Trackpad Aligned Beneath TrackPoint -->
+              <div class="w-full flex items-center justify-start">
+                <div class="w-[80%] flex flex-col items-center space-y-0.5 lg:space-y-1">
+                  <div class="flex space-x-1">
+                    <span class="w-6 lg:w-8 h-1 lg:h-1.5 rounded-sm bg-[#16181d] border border-[#3a3f4a]/50"></span>
+                    <span class="w-2.5 lg:w-3 h-1 lg:h-1.5 rounded-sm bg-rose-600"></span>
+                    <span class="w-6 lg:w-8 h-1 lg:h-1.5 rounded-sm bg-[#16181d] border border-[#3a3f4a]/50"></span>
+                  </div>
+                  <div class="lenovo-trackpad"></div>
                 </div>
               </div>
             </div>
-
           </div>
+
+          <!-- TIER 2 — PSP-STYLE (Unified Pill Silhouette with Integrated Bottom Controls) -->
+          <div id="shell-psp" class="shell-psp flex flex-col items-center justify-center relative max-w-full">
+            <div class="psp-body w-full py-2.5 lg:py-4 flex items-center justify-between relative">
+              
+              <!-- Left Grip & Directional Controls -->
+              <div class="shell-hardware-el flex flex-col items-center justify-center space-y-2 lg:space-y-3.5 shrink-0 pointer-events-none" aria-hidden="true">
+                <div class="psp-dpad">
+                  <span class="psp-dpad-btn psp-up"><i class="fa-solid fa-caret-up text-[8px] lg:text-[9px]"></i></span>
+                  <span class="psp-dpad-btn psp-down"><i class="fa-solid fa-caret-down text-[8px] lg:text-[9px]"></i></span>
+                  <span class="psp-dpad-btn psp-left"><i class="fa-solid fa-caret-left text-[8px] lg:text-[9px]"></i></span>
+                  <span class="psp-dpad-btn psp-right"><i class="fa-solid fa-caret-right text-[8px] lg:text-[9px]"></i></span>
+                  <div class="psp-dpad-center"></div>
+                </div>
+                <div class="psp-analog"></div>
+              </div>
+
+              <!-- Center Screen Bezel + Flush Integrated Control Bar -->
+              <div class="psp-center-unit flex flex-col items-center justify-center relative shrink-0">
+                <div class="psp-screen-bezel p-1.5 lg:p-3 flex flex-col items-center justify-center relative">
+                  <div class="canvas-container crt-screen-wrapper hw-screen-box relative aspect-square flex items-center justify-center bg-black rounded border border-zinc-800 overflow-hidden shadow-inner">
+                    <div class="screen-glare"></div>
+                    <canvas id="canvas-psp" class="w-full h-full object-contain"></canvas>
+                  </div>
+                </div>
+
+                <!-- Flush Attached Bottom Control Bar -->
+                <div class="shell-hardware-el psp-bottom-bar w-full px-2 lg:px-3 py-1 lg:py-1.5 flex items-center justify-between text-[7px] lg:text-[8px] font-code text-zinc-300 pointer-events-none" aria-hidden="true">
+                  <div class="flex items-center space-x-1 lg:space-x-1.5">
+                    <span class="psp-pill-btn">DISP</span>
+                    <span class="psp-pill-btn">MUTE</span>
+                  </div>
+                  <div class="flex items-center space-x-1 lg:space-x-1.5">
+                    <span class="psp-pill-btn">SELECT</span>
+                    <span class="psp-pill-btn">START</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right Grip & Face Buttons -->
+              <div class="shell-hardware-el flex flex-col items-center justify-center space-y-2 lg:space-y-3.5 shrink-0 pointer-events-none" aria-hidden="true">
+                <div class="psp-face-cluster">
+                  <span class="psp-face-btn psp-btn-top">•</span>
+                  <span class="psp-face-btn psp-btn-right">•</span>
+                  <span class="psp-face-btn psp-btn-bottom">•</span>
+                  <span class="psp-face-btn psp-btn-left">•</span>
+                </div>
+
+                <!-- Power / Hold Status LEDs -->
+                <div class="flex items-center space-x-1.5 lg:space-x-2 pt-0.5 lg:pt-1">
+                  <div class="flex items-center space-x-1">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span class="text-[7px] font-code text-zinc-400">PWR</span>
+                  </div>
+                  <div class="flex items-center space-x-1">
+                    <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                    <span class="text-[7px] font-code text-zinc-400">MEM</span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Action Dock Below Frame -->
+          <div class="mt-3.5 lg:mt-5 flex flex-nowrap items-center justify-center gap-2.5 z-10 action-dock">
+            <button onclick="app.startReplay()" class="px-3.5 py-1.5 rounded-lg studio-control text-xs font-medium shadow-md transition flex items-center space-x-1.5 whitespace-nowrap">
+              <i class="fa-solid fa-play opacity-80"></i>
+              <span>Replay Time-Lapse</span>
+            </button>
+
+            <button onclick="app.openSouvenirModal()" class="px-3.5 py-1.5 rounded-lg theme-btn-accent text-xs font-bold shadow-md hover:brightness-110 transition flex items-center space-x-1.5 whitespace-nowrap">
+              <i class="fa-solid fa-stamp"></i>
+              <span>Souvenir Card</span>
+            </button>
+          </div>
+
         </div>
 
-        <!-- Action Dock Below Frame -->
-        <div class="mt-3.5 lg:mt-5 flex flex-nowrap items-center justify-center gap-2.5 z-10 action-dock">
-          <button onclick="app.startReplay()" class="px-3.5 py-1.5 rounded-lg studio-control text-xs font-medium shadow-md transition flex items-center space-x-1.5 whitespace-nowrap">
-            <i class="fa-solid fa-play opacity-80"></i>
-            <span>Replay Time-Lapse</span>
-          </button>
+      </section>
 
-          <button onclick="app.openSouvenirModal()" class="px-3.5 py-1.5 rounded-lg theme-btn-accent text-xs font-bold shadow-md hover:brightness-110 transition flex items-center space-x-1.5 whitespace-nowrap">
-            <i class="fa-solid fa-stamp"></i>
-            <span>Souvenir Card</span>
-          </button>
-        </div>
-
+      <!-- Live Status Bar (Hidden in Portrait & Focus Mode; Pinned to Bottom in Hardware Mode) -->
+      <div class="hidden md:grid grid-cols-4 items-center px-4 py-1.5 border-t studio-panel text-[11px] font-code tabular-nums shrink-0 pointer-events-none status-bar-el">
+        <div id="status-coords" class="text-left opacity-75 truncate">X: 0, Y: 0 (Freehand)</div>
+        <div id="status-pixels" class="text-center opacity-75 truncate">Active Pixels: 0</div>
+        <div id="status-entropy" class="text-center opacity-75 truncate">Entropy: 0.00 bits</div>
+        <div id="status-fps" class="text-right opacity-75 truncate">FPS: 60</div>
       </div>
-
-      <!-- Live Status Bar -->
-      <div class="absolute bottom-2 left-4 right-4 hidden md:grid grid-cols-4 items-center text-[11px] font-code tabular-nums opacity-60 pointer-events-none status-bar-el">
-        <div id="status-coords" class="text-left">X: 0, Y: 0 (Freehand)</div>
-        <div id="status-pixels" class="text-center">Active Pixels: 0</div>
-        <div id="status-entropy" class="text-center">Entropy: 0.00 bits</div>
-        <div id="status-fps" class="text-right">FPS: 60</div>
-      </div>
-
-    </section>
+    </div>
   </main>
 
   <script>

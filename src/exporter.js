@@ -105,6 +105,7 @@ export class Exporter {
         document.fonts.load(themeStyle.fontLoadSpec),
         document.fonts.load(themeStyle.bodyFontLoadSpec)
       ]);
+      await document.fonts.ready;
     }
 
     const offCanvas = document.createElement('canvas');
