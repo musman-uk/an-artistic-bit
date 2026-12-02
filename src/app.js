@@ -1,20 +1,9 @@
 import { AppState, FREEHAND_RESOLUTION } from './state.js';
-import { ThemeManager, PALETTES, THEME_TITLES, THEME_DEFAULT_PALETTES, SOUVENIR_THEMES } from './themes.js';
+import { ThemeManager, PALETTES, PALETTE_TITLES, THEME_TITLES, THEME_DEFAULT_PALETTES, SOUVENIR_THEMES } from './themes.js';
 import { SynthAudio } from './synth.js';
 import { DrawingTools } from './tools.js';
 import { PhysicsEngine } from './physics.js';
 import { Exporter } from './exporter.js';
-
-const PALETTE_TITLES = {
-  day: 'Daylight Paper',
-  night: 'Midnight Neon',
-  cyber: 'Cyber Matrix',
-  pastel: 'Pastel Chalk',
-  gbc: 'Game Boy Kiwi',
-  tv: 'Philips Silver',
-  psp: 'PSP Gloss',
-  lenovo: 'Lenovo Slate'
-};
 
 const FALLBACK_CURSORS = {
   pencil: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24'%3E%3Cpath d='M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z' fill='%23ffffff' stroke='%230f172a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 2 20, auto`,
@@ -42,6 +31,8 @@ class AnArtisticBitApp {
     this.preReplayGrid = null;
     this.toolCursors = { ...FALLBACK_CURSORS };
     this.hsv = { h: 239, s: 0.59, v: 0.95 };
+
+    this.renderDropdownMenus();
 
     const restored = this.state.loadFromStorage();
     if (!restored) {
@@ -72,6 +63,38 @@ class AnArtisticBitApp {
     this.setMobileTab('draw');
 
     requestAnimationFrame((t) => this.gameLoop(t));
+  }
+
+  renderDropdownMenus() {
+    const themeMenu = document.getElementById('theme-menu');
+    if (themeMenu) {
+      themeMenu.innerHTML = '';
+      Object.entries(THEME_TITLES).forEach(([key, label]) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.action = 'select-theme';
+        btn.dataset.value = key;
+        btn.setAttribute('role', 'option');
+        btn.className = 'w-full text-left text-xs px-2.5 py-1.5 rounded-md transition flex items-center justify-between';
+        btn.textContent = label;
+        themeMenu.appendChild(btn);
+      });
+    }
+
+    const paletteMenu = document.getElementById('palette-menu');
+    if (paletteMenu) {
+      paletteMenu.innerHTML = '';
+      Object.entries(PALETTE_TITLES).forEach(([key, label]) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.action = 'select-palette';
+        btn.dataset.value = key;
+        btn.setAttribute('role', 'option');
+        btn.className = 'w-full text-left text-[11px] px-2 py-1 rounded-sm transition';
+        btn.textContent = label;
+        paletteMenu.appendChild(btn);
+      });
+    }
   }
 
   async initExactFontAwesomeCursors() {
@@ -127,7 +150,6 @@ class AnArtisticBitApp {
   }
 
   syncRestoredUI() {
-    this.setSymmetry(this.state.symmetryMode, false);
     this.setBehavior(this.state.currentBehavior);
     this.updateGridResolutionUI();
 
@@ -376,11 +398,104 @@ class AnArtisticBitApp {
     return `#${toHex(r1)}${toHex(g1)}${toHex(b1)}`;
   }
 
+  handleDelegatedClick(e) {
+    const target = e.target.closest('[data-action]');
+    if (!target) return;
+
+    const action = target.dataset.action;
+    switch (action) {
+      case 'toggle-dropdown':
+        this.toggleDropdown(target.dataset.menu, e);
+        break;
+      case 'select-theme':
+        this.selectThemeOption(target.dataset.value);
+        break;
+      case 'select-palette':
+        this.selectPaletteOption(target.dataset.value);
+        break;
+      case 'select-swatch':
+        if (target.dataset.color) this.setColor(target.dataset.color);
+        break;
+      case 'toggle-focus':
+        this.toggleFocusMode();
+        break;
+      case 'toggle-audio':
+        this.toggleAudio();
+        break;
+      case 'toggle-crt':
+        this.toggleCRT();
+        break;
+      case 'open-devtools':
+        this.openDevToolsModal();
+        break;
+      case 'open-modal':
+        if (target.dataset.modal) this.openModal(target.dataset.modal);
+        break;
+      case 'close-modal':
+        if (target.dataset.modal) this.closeModal(target.dataset.modal);
+        break;
+      case 'set-mobile-tab':
+        if (target.dataset.tab) this.setMobileTab(target.dataset.tab);
+        break;
+      case 'set-tool':
+        if (target.dataset.tool) this.setTool(target.dataset.tool);
+        break;
+      case 'set-symmetry':
+        if (target.dataset.symmetry) this.setSymmetry(target.dataset.symmetry);
+        break;
+      case 'set-behavior':
+        if (target.dataset.behavior) this.setBehavior(target.dataset.behavior);
+        break;
+      case 'set-grid-size': {
+        const size = parseInt(target.dataset.size, 10);
+        if (!Number.isNaN(size)) this.setGridSize(size);
+        break;
+      }
+      case 'toggle-gridlines':
+        this.toggleGridlines();
+        break;
+      case 'undo':
+        this.undo();
+        break;
+      case 'clear-canvas':
+        this.clearCanvas();
+        break;
+      case 'start-replay':
+        this.startReplay();
+        break;
+      case 'stop-replay':
+        this.stopReplay(true);
+        break;
+      case 'open-souvenir':
+        this.openSouvenirModal();
+        break;
+      case 'download-souvenir':
+        this.downloadSouvenirCard();
+        break;
+      case 'copy-json':
+        this.copyMatrixJSON();
+        break;
+      case 'download-json':
+        this.downloadMatrixJSON();
+        break;
+      case 'download-sprite':
+        this.downloadSpritePNG();
+        break;
+    }
+  }
+
   setupEventListeners() {
     const scheduleResize = () => requestAnimationFrame(() => this.resizeCanvas());
     window.addEventListener('resize', scheduleResize);
     window.addEventListener('orientationchange', scheduleResize);
     this.setupColorPicker();
+
+    document.addEventListener('click', (e) => this.handleDelegatedClick(e));
+
+    const hexInput = document.getElementById('input-hex-code');
+    if (hexInput) {
+      hexInput.addEventListener('change', (e) => this.applyHexInput(e.target.value));
+    }
 
     document.addEventListener('pointerdown', (e) => {
       const btn = e.target.closest('button');
@@ -425,7 +540,11 @@ class AnArtisticBitApp {
 
     const handlePointerDown = (e) => {
       if (this.state.isReplaying) return;
+      if (e.isPrimary === false) return;
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
       if (e.cancelable) e.preventDefault();
+
+      e.currentTarget?.setPointerCapture?.(e.pointerId);
       this.state.isMouseDown = true;
       this.state.lastDrawCoord = null;
       this.strokePoints = [];
@@ -442,14 +561,16 @@ class AnArtisticBitApp {
     };
 
     const handlePointerMove = (e) => {
+      if (e.isPrimary === false) return;
       const coords = this.getGridCoords(e);
       if (coords) {
         const modeTag = this.state.showGridlines ? '' : ' (Freehand)';
-        document.getElementById('status-coords').innerText = `X: ${coords.x}, Y: ${coords.y}${modeTag}`;
+        const statusEl = document.getElementById('status-coords');
+        if (statusEl) statusEl.innerText = `X: ${coords.x}, Y: ${coords.y}${modeTag}`;
       }
       if (this.state.isMouseDown) {
         if (this.state.currentBehavior !== 'wave' && this.state.currentTool === 'line') {
-          this.state.lineEnd = coords;
+          if (coords) this.state.lineEnd = coords;
         } else {
           const events = (typeof e.getCoalescedEvents === 'function' && e.getCoalescedEvents().length)
             ? e.getCoalescedEvents()
@@ -462,6 +583,10 @@ class AnArtisticBitApp {
     };
 
     const handlePointerUp = (e) => {
+      if (e.isPrimary === false) return;
+      if (this.canvas?.hasPointerCapture?.(e.pointerId)) {
+        this.canvas.releasePointerCapture(e.pointerId);
+      }
       if (!this.state.isMouseDown) return;
 
       const freehandRadius = 2.2;
@@ -504,22 +629,20 @@ class AnArtisticBitApp {
       if (cvs) {
         cvs.addEventListener('pointerdown', handlePointerDown);
         cvs.addEventListener('pointermove', handlePointerMove);
-        cvs.addEventListener('touchstart', (e) => { e.preventDefault(); handlePointerDown(e); }, { passive: false });
-        cvs.addEventListener('touchmove', (e) => { e.preventDefault(); handlePointerMove(e); }, { passive: false });
       }
     });
 
     window.addEventListener('pointerup', handlePointerUp);
-    window.addEventListener('touchend', handlePointerUp);
+    window.addEventListener('pointercancel', handlePointerUp);
   }
 
   getGridCoords(e) {
     if (!this.canvas) return null;
     const rect = this.canvas.getBoundingClientRect();
-    const clientX = e.clientX ?? e.touches?.[0]?.clientX;
-    const clientY = e.clientY ?? e.touches?.[0]?.clientY;
+    const clientX = e.clientX;
+    const clientY = e.clientY;
 
-    if (clientX === undefined || clientY === undefined) return null;
+    if (clientX === undefined || clientY === undefined || !rect.width || !rect.height) return null;
 
     const fx = ((clientX - rect.left) / rect.width) * this.state.gridSize;
     const fy = ((clientY - rect.top) / rect.height) * this.state.gridSize;
@@ -897,9 +1020,11 @@ class AnArtisticBitApp {
 
     colors.forEach(hex => {
       const btn = document.createElement('button');
-      btn.className = 'rounded palette-swatch hover:scale-110 transition shadow-sm';
+      btn.type = 'button';
+      btn.dataset.action = 'select-swatch';
+      btn.dataset.color = hex;
+      btn.className = 'rounded-sm palette-swatch hover:scale-110 transition shadow-xs';
       btn.style.backgroundColor = hex;
-      btn.onclick = () => this.setColor(hex);
       container.appendChild(btn);
     });
 
@@ -917,15 +1042,20 @@ class AnArtisticBitApp {
       const btn = document.getElementById(`grid-size-${s}`);
       if (!btn) return;
       if (!isFreehand && s === this.state.gridSize) {
-        btn.className = 'px-2 py-0.5 rounded text-xs studio-chip-active transition';
+        btn.className = 'px-2 py-0.5 rounded-sm text-xs studio-chip-active transition';
       } else {
-        btn.className = 'px-2 py-0.5 rounded text-xs studio-well opacity-70 hover:opacity-100 transition';
+        btn.className = 'px-2 py-0.5 rounded-sm text-xs studio-well opacity-70 hover:opacity-100 transition';
       }
     });
 
     const gridBtn = document.getElementById('btn-toggle-gridlines');
     if (gridBtn) {
       gridBtn.innerText = isFreehand ? 'Off' : 'On';
+    }
+
+    const statusCoords = document.getElementById('status-coords');
+    if (statusCoords) {
+      statusCoords.innerText = isFreehand ? 'X: 0, Y: 0 (Freehand)' : 'X: 0, Y: 0';
     }
   }
 
@@ -1108,8 +1238,4 @@ class AnArtisticBitApp {
   }
 }
 
-// Global Binding
-window.app = null;
-window.addEventListener('DOMContentLoaded', () => {
-  window.app = new AnArtisticBitApp();
-});
+new AnArtisticBitApp();

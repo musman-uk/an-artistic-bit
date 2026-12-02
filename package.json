@@ -9,6 +9,8 @@
     "build": "parcel build src/index.html --public-url ./"
   },
   "devDependencies": {
-    "parcel": "^2.12.0"
+    "@tailwindcss/postcss": "^4.0.0",
+    "parcel": "^2.12.0",
+    "tailwindcss": "^4.0.0"
   }
 }
