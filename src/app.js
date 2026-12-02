@@ -377,7 +377,9 @@ class AnArtisticBitApp {
   }
 
   setupEventListeners() {
-    window.addEventListener('resize', () => this.resizeCanvas());
+    const scheduleResize = () => requestAnimationFrame(() => this.resizeCanvas());
+    window.addEventListener('resize', scheduleResize);
+    window.addEventListener('orientationchange', scheduleResize);
     this.setupColorPicker();
 
     document.addEventListener('pointerdown', (e) => {
@@ -716,6 +718,7 @@ class AnArtisticBitApp {
 
   startReplay() {
     if (this.state.isReplaying || this.state.actionLog.length === 0) return;
+    this.state.clearActiveTimers();
     this.state.isReplaying = true;
     this.preReplayGrid = this.state.grid.map(row => [...row]);
     document.getElementById('overlay-replay').classList.remove('hidden');
@@ -819,6 +822,10 @@ class AnArtisticBitApp {
     const nextBehavior = (behavior !== 'off' && this.state.currentBehavior === behavior)
       ? 'off'
       : behavior;
+
+    if (this.state.currentBehavior === 'wave' && nextBehavior !== 'wave') {
+      this.state.clearActiveTimers();
+    }
 
     this.state.currentBehavior = nextBehavior;
 

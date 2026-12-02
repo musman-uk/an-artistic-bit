@@ -76,7 +76,7 @@ export class AppState {
   }
 
   saveUndoState() {
-    if (this.undoStack.length > 25) this.undoStack.shift();
+    if (this.undoStack.length >= 25) this.undoStack.shift();
     const copy = this.grid.map(row => [...row]);
     this.undoStack.push({
       grid: copy,
@@ -112,6 +112,7 @@ export class AppState {
     if (x < 0 || x >= this.gridSize || y < 0 || y >= this.gridSize) return;
     if (this.grid[y][x] === color) return;
     this.grid[y][x] = color;
+    if (this.actionLog.length >= 50000) this.actionLog.shift();
     this.actionLog.push({
       x,
       y,
@@ -185,7 +186,8 @@ export class AppState {
         ? data.hasCustomTheme
         : legacyCustomTheme;
 
-      this.currentColor = data.currentColor || '#6366f1';
+      const isValidHex = typeof data.currentColor === 'string' && /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(data.currentColor);
+      this.currentColor = isValidHex ? data.currentColor : '#6366f1';
       this.symmetryMode = data.symmetryMode || 'off';
       this.crtEnabled = Boolean(data.crtEnabled);
       this.audioEnabled = typeof data.audioEnabled === 'boolean' ? data.audioEnabled : true;

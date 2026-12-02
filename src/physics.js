@@ -96,21 +96,28 @@ export class PhysicsEngine {
 
   static triggerEnergyWave(centerX, centerY, state) {
     const waveColor = state.currentColor;
-    const step = Math.max(1.5, state.gridSize / 22);
-    const bandWidth = Math.max(0.8, state.gridSize / 40);
+    const bandWidth = Math.max(0.65, state.gridSize / 52);
+    const step = bandWidth * 2.8;
+    const maxRadius = Math.max(5, Math.round(state.gridSize * 0.3));
     let radius = step;
 
     if (!state.activeTimers) state.activeTimers = [];
 
     const interval = setInterval(() => {
-      if (radius > state.gridSize * 1.5) {
+      if (radius > maxRadius) {
         clearInterval(interval);
         state.activeTimers = state.activeTimers.filter(t => t !== interval);
         return;
       }
 
-      for (let y = 0; y < state.gridSize; y++) {
-        for (let x = 0; x < state.gridSize; x++) {
+      const reach = Math.ceil(radius + bandWidth);
+      const minY = Math.max(0, centerY - reach);
+      const maxY = Math.min(state.gridSize - 1, centerY + reach);
+      const minX = Math.max(0, centerX - reach);
+      const maxX = Math.min(state.gridSize - 1, centerX + reach);
+
+      for (let y = minY; y <= maxY; y++) {
+        for (let x = minX; x <= maxX; x++) {
           const dist = Math.hypot(x - centerX, y - centerY);
           if (Math.abs(dist - radius) < bandWidth) {
             state.grid[y][x] = waveColor;
@@ -118,7 +125,7 @@ export class PhysicsEngine {
         }
       }
       radius += step;
-    }, 45);
+    }, 55);
 
     state.activeTimers.push(interval);
   }
