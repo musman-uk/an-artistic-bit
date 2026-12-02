@@ -343,11 +343,28 @@
 
         <div id="palette-swatches" class="grid grid-cols-8 gap-1.5 p-2 studio-well rounded-lg"></div>
 
-        <div class="flex items-center justify-between studio-well p-2 rounded-lg">
-          <span class="text-xs font-code opacity-80">Colour</span>
-          <div class="flex items-center space-x-2">
-            <input type="color" id="input-color-picker" value="#6366f1" onchange="app.setColor(this.value)" class="w-7 h-7 rounded cursor-pointer bg-transparent border-0" />
-            <span id="label-hex-code" class="text-xs font-code">#6366F1</span>
+        <!-- Custom Desktop-Style 2D Square + 1-Line Hue Bar + Hex Picker -->
+        <div id="color-picker-wrapper" class="relative">
+          <div class="flex items-center justify-between studio-well p-2 rounded-lg">
+            <span class="text-xs font-code opacity-80">Colour</span>
+            <div class="flex items-center space-x-2">
+              <button type="button" id="btn-color-swatch" onclick="app.toggleDropdown('popover-color-picker', event)" aria-expanded="false" class="w-7 h-7 rounded border studio-divider shadow-sm cursor-pointer shrink-0" style="background-color: #6366f1;" aria-label="Open Colour Picker"></button>
+              <input type="text" id="input-hex-code" value="#6366F1" maxlength="7" spellcheck="false" onchange="app.applyHexInput(this.value)" class="w-20 px-1.5 py-0.5 rounded studio-control text-xs font-code uppercase text-center focus:outline-none" aria-label="Hex Colour Code" />
+            </div>
+          </div>
+
+          <div id="popover-color-picker" class="hidden absolute right-0 left-0 bottom-full mb-1.5 md:bottom-auto md:top-full md:mt-1.5 studio-panel border rounded-xl shadow-2xl p-3 z-50 space-y-2.5">
+            <!-- 2D Saturation / Brightness Square -->
+            <div id="cp-sv-square" class="relative w-full h-32 rounded-lg border studio-divider overflow-hidden cursor-crosshair select-none" style="background-color: hsl(239, 100%, 50%); touch-action: none;">
+              <div class="absolute inset-0" style="background: linear-gradient(to right, #ffffff, transparent);"></div>
+              <div class="absolute inset-0" style="background: linear-gradient(to bottom, transparent, #000000);"></div>
+              <div id="cp-sv-thumb" class="w-3.5 h-3.5 rounded-full border-2 border-white shadow-[0_0_0_1px_rgba(0,0,0,0.65)] -translate-x-1/2 -translate-y-1/2 pointer-events-none absolute" style="left: 59%; top: 5%;"></div>
+            </div>
+
+            <!-- 1-Line Hue Slider Bar -->
+            <div id="cp-hue-bar" class="relative w-full h-3.5 rounded-full border studio-divider cursor-pointer select-none" style="background: linear-gradient(to right, #ff0000 0%, #ffff00 17%, #00ff00 33%, #00ffff 50%, #0000ff 67%, #ff00ff 83%, #ff0000 100%); touch-action: none;">
+              <div id="cp-hue-thumb" class="w-4 h-4 rounded-full bg-white border-2 border-slate-900 shadow -translate-x-1/2 -translate-y-1/2 top-1/2 pointer-events-none absolute" style="left: 66%;"></div>
+            </div>
           </div>
         </div>
       </div>
@@ -701,11 +718,11 @@
         });
       }
 
-      var picker = document.getElementById('input-color-picker');
-      if (picker) picker.value = boot.color;
+      var swatchBtn = document.getElementById('btn-color-swatch');
+      if (swatchBtn) swatchBtn.style.backgroundColor = boot.color;
 
-      var hexLabel = document.getElementById('label-hex-code');
-      if (hexLabel) hexLabel.textContent = boot.color.toUpperCase();
+      var hexInput = document.getElementById('input-hex-code');
+      if (hexInput) hexInput.value = boot.color.toUpperCase();
 
       var mobileDot = document.getElementById('mobile-ink-dot');
       if (mobileDot) mobileDot.style.backgroundColor = boot.color;
