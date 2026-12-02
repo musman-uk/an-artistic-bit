@@ -10,13 +10,13 @@
 - High-contrast CRT scanline overlay toggles and screen glare highlight effects  
 
 ### Interaction & Accessibility
-- Responsive press feedback and interactive studio controls  
+- Responsive tactile press illumination and interactive studio controls  
 - Unified workspace combining pixel drawing tools with live physics reactor effects (`Sand`, `Glitch`, `Ember`, `Wave`)  
 - Unified pointer and touch event handling with coalesced event sampling enabling continuous drawing across desktop and mobile displays  
 
 ### Layout System
 - Fixed aspect-square canvas viewport nested within scalable studio and retro hardware monitor frames  
-- Responsive multi-panel architecture: header toolbar → left sidebar control panel (tabbed bottom dock on mobile) → center hardware viewport → bottom telemetry bar  
+- Responsive multi-panel architecture: header toolbar → left sidebar control panel (tabbed bottom dock on mobile portrait, scrollable sidebar in landscape) → center hardware viewport → portrait telemetry bar (`md` and up, hidden in landscape and Focus View)  
 - Toggleable Focus View mode hiding peripheral hardware shells, glare, and action docks for an uncluttered drawing surface  
 
 ---

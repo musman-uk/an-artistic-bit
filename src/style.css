@@ -41,6 +41,38 @@ canvas {
   border-radius: inherit;
 }
 
+/* TACTILE PRESS ILLUMINATION ACROSS ALL BUTTONS */
+button {
+  transition:
+    transform 70ms ease,
+    filter 90ms ease,
+    box-shadow 140ms ease,
+    background-color 120ms ease,
+    border-color 120ms ease;
+}
+button:not(:disabled):active,
+button.is-pressed {
+  transform: translateY(1px) scale(0.98);
+  filter: brightness(1.18);
+  border-color: var(--studio-accent-border) !important;
+  box-shadow:
+    0 0 0 1px var(--studio-accent),
+    0 0 12px color-mix(in srgb, var(--studio-accent) 45%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
+}
+#theme-menu button:not(:disabled):active,
+#theme-menu button.is-pressed,
+#palette-menu button:not(:disabled):active,
+#palette-menu button.is-pressed {
+  transform: none;
+}
+body.theme-day button:not(:disabled):active,
+body.theme-day button.is-pressed,
+body.theme-pastel button:not(:disabled):active,
+body.theme-pastel button.is-pressed {
+  filter: brightness(1.05);
+}
+
 /* MATTE STUDIO SURFACES & THEME-SYNCHRONIZED CONTROLS */
 .studio-panel {
   background: var(--studio-panel-bg);
@@ -58,13 +90,9 @@ canvas {
   background: var(--studio-control-bg);
   border: 1px solid var(--studio-border);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 1px 2px rgba(0, 0, 0, 0.2);
-  transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 .studio-control:hover {
   background: var(--studio-control-hover);
-}
-.studio-control:not(select):active {
-  transform: translateY(1px);
 }
 .studio-chip-active {
   background: var(--studio-accent);
@@ -118,6 +146,62 @@ aside {
     margin-bottom: 0.375rem !important;
     max-height: calc(100dvh - 3.5rem);
     overflow-y: auto;
+  }
+}
+
+/* Landscape (phone & desktop): keep canvas moderately sized in frame */
+@media (orientation: landscape) {
+  #hardware-viewport {
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+
+  .studio-shell-box {
+    width: min(280px, 34vw, calc(100dvh - 7.5rem));
+  }
+
+  .hw-screen-box {
+    width: min(216px, 34vw, calc(100dvh - 12rem));
+  }
+
+  .shell-psp .hw-screen-box {
+    width: min(216px, 32vw, calc(100dvh - 9.5rem));
+  }
+
+  .shell-lenovo {
+    width: min(390px, 46vw, calc(100dvh - 6rem));
+  }
+
+  .action-dock {
+    margin-top: 0.5rem;
+  }
+}
+
+/* Phone landscape: hide bottom telemetry bar, single-row header & compact scrollable sidebar */
+@media (orientation: landscape) and (max-height: 540px) {
+  .status-bar-el {
+    display: none !important;
+  }
+
+  header {
+    flex-wrap: nowrap;
+    min-height: 2.75rem;
+    padding-top: 0.25rem;
+    padding-bottom: 0.25rem;
+  }
+
+  header > div:first-child {
+    width: auto;
+  }
+
+  header > div:last-child {
+    width: auto;
+    flex-direction: row;
+    align-items: center;
+  }
+
+  aside {
+    width: 15.5rem;
   }
 }
 

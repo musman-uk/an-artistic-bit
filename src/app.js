@@ -383,6 +383,15 @@ class AnArtisticBitApp {
     this.setupColorPicker();
 
     document.addEventListener('pointerdown', (e) => {
+      const btn = e.target.closest('button');
+      if (btn && !btn.disabled) {
+        btn.classList.remove('is-pressed');
+        void btn.offsetWidth;
+        btn.classList.add('is-pressed');
+        clearTimeout(btn._pressTimer);
+        btn._pressTimer = setTimeout(() => btn.classList.remove('is-pressed'), 160);
+      }
+
       if (
         !e.target.closest('#theme-dropdown') &&
         !e.target.closest('#palette-dropdown') &&
@@ -688,9 +697,11 @@ class AnArtisticBitApp {
       }
     }
 
-    const stats = Exporter.calculateStats(this.state);
-    document.getElementById('status-pixels').innerText = `Active Pixels: ${stats.activePixels}`;
-    document.getElementById('status-entropy').innerText = `Entropy: ${stats.entropy.toFixed(2)} bits`;
+    if (this.state.frameCount % 10 === 1) {
+      const stats = Exporter.calculateStats(this.state);
+      document.getElementById('status-pixels').innerText = `Active Pixels: ${stats.activePixels}`;
+      document.getElementById('status-entropy').innerText = `Entropy: ${stats.entropy.toFixed(2)} bits`;
+    }
   }
 
   applyReplayAction(action) {
@@ -869,14 +880,7 @@ class AnArtisticBitApp {
   }
 
   loadPalettePreset(name, setDefaultColor = true, persist = true) {
-    const legacyPaletteMap = {
-      midnight: 'night',
-      monochrome: 'cyber',
-      arcade: 'tv',
-      office: 'lenovo'
-    };
-    const mappedName = legacyPaletteMap[name] || name;
-    const resolvedName = PALETTES[mappedName] ? mappedName : 'night';
+    const resolvedName = PALETTES[name] ? name : 'night';
     const colors = PALETTES[resolvedName];
     this.state.activePalette = resolvedName;
 
@@ -1074,7 +1078,11 @@ class AnArtisticBitApp {
       val.className = `souvenir-stat-value ${themeStyle.modalValueClass}${val.id === 'souvenir-dominant' ? ' flex items-center space-x-1.5' : ''}`;
     });
 
-    document.getElementById('souvenir-preview-img').src = this.canvas.toDataURL();
+    const previewImg = document.getElementById('souvenir-preview-img');
+    if (previewImg) {
+      previewImg.style.imageRendering = this.state.showGridlines ? 'pixelated' : 'auto';
+      previewImg.src = this.canvas.toDataURL();
+    }
     document.getElementById('souvenir-pixels').innerText = stats.activePixels;
     document.getElementById('souvenir-entropy').innerText = `${stats.entropy.toFixed(2)} bits`;
     document.getElementById('souvenir-res').innerText = modeLabel;

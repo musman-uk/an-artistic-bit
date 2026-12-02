@@ -291,8 +291,6 @@ export class ThemeManager {
   }
 
   static applyTheme(themeKey, state) {
-    if (themeKey === 'midnight') themeKey = 'night';
-    if (themeKey === 'workstation') themeKey = 'lenovo';
     if (!THEME_TITLES[themeKey]) themeKey = ThemeManager.getPreferredStudioTheme();
     state.activeTheme = themeKey;
 
@@ -304,12 +302,6 @@ export class ThemeManager {
     document.body.className = classList.join(' ');
 
     ThemeManager.updateFavicon(themeKey);
-
-    // Ensure no legacy .hidden class overrides CSS theme-based shell visibility
-    ['shell-studio', 'shell-gbc', 'shell-tv', 'shell-lenovo', 'shell-psp'].forEach(id => {
-      const el = document.getElementById(id);
-      if (el) el.classList.remove('hidden');
-    });
 
     // Keep custom theme dropdown label & active item synced in UI
     const themeLabelEl = document.getElementById('select-theme-label');
