@@ -2,77 +2,29 @@
 <html lang="en" class="h-full select-none">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>An Artistic Bit</title>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
 
   <script>
-    (function () {
-      // Keep synced with PALETTES in src/themes.js
-      var palettes = {
-        day: ['#4f46e5', '#2563eb', '#0d9488', '#16a34a', '#d97706', '#e11d48', '#1c1917', '#faf8f5'],
-        night: ['#6366f1', '#3b82f6', '#06b6d4', '#10b981', '#f59e0b', '#ec4899', '#f8fafc', '#020617'],
-        cyber: ['#00ff66', '#00cc55', '#008833', '#004411', '#ffb000', '#00f0ff', '#020617', '#ffffff'],
-        pastel: ['#f472b6', '#fb923c', '#facc15', '#4ade80', '#38bdf8', '#c084fc', '#f1f5f9', '#fda4af'],
-        gbc: ['#e11d48', '#84cc16', '#65a30d', '#3f6212', '#1a2e05', '#ecfccb', '#06b6d4', '#ffffff'],
-        tv: ['#0284c7', '#e11d48', '#ea580c', '#ca8a04', '#16a34a', '#9333ea', '#0f172a', '#facc15'],
-        psp: ['#38bdf8', '#818cf8', '#f472b6', '#34d399', '#fbbf24', '#a1a1aa', '#ffffff', '#09090b'],
-        lenovo: ['#cbd5e1', '#2563eb', '#0d9488', '#d97706', '#e11d48', '#64748b', '#f8fafc', '#18181b']
-      };
-      var validThemes = ['day', 'night', 'cyber', 'pastel', 'gbc', 'tv', 'psp', 'lenovo'];
-      var preferred = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'day' : 'night';
-      var theme = preferred;
-      var palette = preferred;
-      var color = palettes[preferred][0];
-      var symmetry = 'off';
-      var showGridlines = false;
-      var gridSize = 256;
-      var crtEnabled = false;
-      var audioEnabled = true;
+    (() => {
+      const validThemes = ['day', 'night', 'cyber', 'pastel', 'gbc', 'tv', 'psp', 'lenovo'];
+      let theme = window.matchMedia?.('(prefers-color-scheme: light)').matches ? 'day' : 'night';
 
       try {
-        var raw = localStorage.getItem('an_artistic_bit_state_v1');
+        const raw = localStorage.getItem('an_artistic_bit_state_v1');
         if (raw) {
-          var data = JSON.parse(raw);
-          if (data && typeof data.gridSize === 'number' && data.gridSize >= 8 && data.gridSize <= 512) {
-            if (Boolean(data.hasCustomTheme) && validThemes.indexOf(data.activeTheme) !== -1) {
-              theme = data.activeTheme;
-            }
-
-            var initialPalette = data.activePalette || theme;
-            palette = palettes[initialPalette] ? initialPalette : 'night';
-
-            var isValidHex = typeof data.currentColor === 'string' && /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(data.currentColor);
-            color = isValidHex ? data.currentColor : palettes[palette][0];
-
-            if (['off', 'x', 'y', 'quad'].indexOf(data.symmetryMode) !== -1) {
-              symmetry = data.symmetryMode;
-            }
-            showGridlines = typeof data.showGridlines === 'boolean' ? data.showGridlines : false;
-            gridSize = data.gridSize;
-            crtEnabled = Boolean(data.crtEnabled);
-            audioEnabled = typeof data.audioEnabled === 'boolean' ? data.audioEnabled : true;
+          const data = JSON.parse(raw);
+          if (data?.hasCustomTheme && validThemes.includes(data.activeTheme)) {
+            theme = data.activeTheme;
           }
         }
       } catch (_) {}
 
-      window.__AAB_BOOT__ = {
-        theme: theme,
-        palette: palette,
-        colors: palettes[palette],
-        color: color,
-        symmetry: symmetry,
-        showGridlines: showGridlines,
-        gridSize: gridSize,
-        crtEnabled: crtEnabled,
-        audioEnabled: audioEnabled
-      };
+      window.__AAB_BOOT__ = { theme };
       document.documentElement.dataset.theme = theme;
     })();
   </script>
-
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -81,27 +33,6 @@
 
   <!-- FontAwesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Space Grotesk', 'Inter', 'sans-serif'],
-            serif: ['Fraunces', 'Georgia', 'serif'],
-            signature: ['Caveat', 'cursive'],
-            pixel: ['"Press Start 2P"', 'monospace'],
-            osd: ['VT323', 'monospace'],
-            code: ['"Fira Code"', 'monospace'],
-            cyber: ['Orbitron', 'sans-serif'],
-            'cyber-mono': ['"Share Tech Mono"', 'monospace'],
-            'pastel-serif': ['Lora', 'Georgia', 'serif'],
-            'pastel-sans': ['Quicksand', 'sans-serif']
-          }
-        }
-      }
-    }
-  </script>
 
   <link rel="stylesheet" href="./style.css">
 </head>
@@ -119,13 +50,13 @@
           <span class="rounded-[2px] emblem-cell-b"></span>
           <span class="rounded-[2px] emblem-cell-a"></span>
         </div>
-       <div class="min-w-0">
+        <div class="min-w-0">
           <h1 class="text-base md:text-lg font-bold tracking-tight theme-header-title leading-tight">An Artistic Bit</h1>
         </div>
       </div>
 
       <!-- Mobile & Tablet Top-Right Builder's Byte -->
-      <button id="btn-builders-byte-mobile" type="button" onclick="app.openModal('modal-builders-byte')" class="lg:hidden h-8 px-2.5 rounded-lg studio-control text-xs font-medium flex items-center space-x-1.5 shrink-0 whitespace-nowrap" title="About An Artistic Bit">
+      <button id="btn-builders-byte-mobile" type="button" data-action="open-modal" data-modal="modal-builders-byte" class="lg:hidden h-8 px-2.5 rounded-lg studio-control text-xs font-medium flex items-center space-x-1.5 shrink-0 whitespace-nowrap" title="About An Artistic Bit">
         <i class="fa-solid fa-microchip opacity-80"></i>
         <span>Builder's Byte</span>
       </button>
@@ -135,43 +66,34 @@
     <div class="w-full lg:w-auto flex flex-col md:flex-row items-stretch md:items-center justify-between lg:justify-end gap-2">
       <div id="theme-dropdown" class="relative w-full md:flex-1 lg:flex-initial min-w-0 flex items-center space-x-1.5 studio-well px-2 py-1 rounded-lg">
         <label for="select-theme-btn" class="text-[10px] font-code opacity-65 shrink-0">Theme</label>
-        <button id="select-theme-btn" type="button" onclick="app.toggleDropdown('theme-menu', event)" aria-haspopup="listbox" aria-expanded="false" class="studio-control text-xs rounded-md px-2 py-1 cursor-pointer focus:outline-none w-full lg:w-64 min-w-0 flex items-center justify-between gap-2">
-          <span id="select-theme-label" class="truncate">Night</span>
+        <button id="select-theme-btn" type="button" data-action="toggle-dropdown" data-menu="theme-menu" aria-haspopup="listbox" aria-expanded="false" class="studio-control text-xs rounded-md px-2 py-1 cursor-pointer focus:outline-none w-full lg:w-64 min-w-0 flex items-center justify-between gap-2">
+          <span id="select-theme-label" class="truncate"></span>
           <i class="fa-solid fa-chevron-down text-[9px] opacity-65 shrink-0"></i>
         </button>
 
-        <div id="theme-menu" role="listbox" class="hidden absolute left-0 right-0 top-full mt-1.5 studio-panel border rounded-lg shadow-2xl p-1 z-50 max-h-64 overflow-y-auto space-y-0.5">
-          <button type="button" data-value="day" onclick="app.selectThemeOption('day')" class="w-full text-left text-xs px-2.5 py-1.5 rounded-md transition flex items-center justify-between">Day</button>
-          <button type="button" data-value="night" onclick="app.selectThemeOption('night')" class="w-full text-left text-xs px-2.5 py-1.5 rounded-md transition flex items-center justify-between">Night</button>
-          <button type="button" data-value="cyber" onclick="app.selectThemeOption('cyber')" class="w-full text-left text-xs px-2.5 py-1.5 rounded-md transition flex items-center justify-between">Cyber</button>
-          <button type="button" data-value="pastel" onclick="app.selectThemeOption('pastel')" class="w-full text-left text-xs px-2.5 py-1.5 rounded-md transition flex items-center justify-between">Pastel</button>
-          <button type="button" data-value="gbc" onclick="app.selectThemeOption('gbc')" class="w-full text-left text-xs px-2.5 py-1.5 rounded-md transition flex items-center justify-between">Game Boy Color-Style</button>
-          <button type="button" data-value="tv" onclick="app.selectThemeOption('tv')" class="w-full text-left text-xs px-2.5 py-1.5 rounded-md transition flex items-center justify-between">14" CRT Philips-Style</button>
-          <button type="button" data-value="psp" onclick="app.selectThemeOption('psp')" class="w-full text-left text-xs px-2.5 py-1.5 rounded-md transition flex items-center justify-between">PSP-Style</button>
-          <button type="button" data-value="lenovo" onclick="app.selectThemeOption('lenovo')" class="w-full text-left text-xs px-2.5 py-1.5 rounded-md transition flex items-center justify-between">11" Lenovo-Style</button>
-        </div>
+        <div id="theme-menu" role="listbox" class="hidden absolute left-0 right-0 top-full mt-1.5 studio-panel border rounded-lg shadow-2xl p-1 z-50 max-h-64 overflow-y-auto space-y-0.5"></div>
       </div>
 
       <div class="flex items-center justify-end gap-1.5 shrink-0">
-        <button id="btn-focus-toggle" onclick="app.toggleFocusMode()" class="w-8 h-8 rounded-lg studio-control text-xs flex items-center justify-center" title="Switch to Focus View" aria-label="Toggle Focus View">
+        <button id="btn-focus-toggle" type="button" data-action="toggle-focus" class="w-8 h-8 rounded-lg studio-control text-xs flex items-center justify-center" title="Switch to Focus View" aria-label="Toggle Focus View">
           <i id="icon-focus" class="fa-solid fa-expand text-amber-500"></i>
         </button>
 
-        <button id="btn-toggle-audio" onclick="app.toggleAudio()" class="w-8 h-8 rounded-lg studio-control text-xs flex items-center justify-center" title="Toggle Synth Audio" aria-label="Toggle Synth Audio">
+        <button id="btn-toggle-audio" type="button" data-action="toggle-audio" class="w-8 h-8 rounded-lg studio-control text-xs flex items-center justify-center" title="Toggle Synth Audio" aria-label="Toggle Synth Audio">
           <i id="icon-audio" class="fa-solid fa-volume-high text-emerald-500"></i>
         </button>
 
-        <button id="btn-toggle-crt" onclick="app.toggleCRT()" class="w-8 h-8 rounded-lg studio-control text-xs flex items-center justify-center" title="Toggle CRT Scanlines" aria-label="Toggle CRT Scanlines">
+        <button id="btn-toggle-crt" type="button" data-action="toggle-crt" class="w-8 h-8 rounded-lg studio-control text-xs flex items-center justify-center" title="Toggle CRT Scanlines" aria-label="Toggle CRT Scanlines">
           <i id="icon-crt" class="fa-solid fa-tv text-sky-500 opacity-50"></i>
         </button>
 
-        <button onclick="app.openDevToolsModal()" class="w-8 h-8 rounded-lg studio-control text-xs flex items-center justify-center" title="Developer Tools" aria-label="Developer Tools">
+        <button type="button" data-action="open-devtools" class="w-8 h-8 rounded-lg studio-control text-xs flex items-center justify-center" title="Developer Tools" aria-label="Developer Tools">
           <i class="fa-solid fa-code text-emerald-500"></i>
         </button>
 
         <div class="hidden lg:block h-5 border-l studio-divider mx-0.5"></div>
 
-        <button onclick="app.openModal('modal-builders-byte')" class="hidden lg:flex h-8 px-3 rounded-lg studio-control text-xs font-medium items-center space-x-1.5 shrink-0 whitespace-nowrap" title="About An Artistic Bit">
+        <button type="button" data-action="open-modal" data-modal="modal-builders-byte" class="hidden lg:flex h-8 px-3 rounded-lg studio-control text-xs font-medium items-center space-x-1.5 shrink-0 whitespace-nowrap" title="About An Artistic Bit">
           <i class="fa-solid fa-microchip opacity-80"></i>
           <span>Builder's Byte</span>
         </button>
@@ -188,25 +110,25 @@
       <!-- MOBILE SYMBOL TAB BAR WITH UNDO & CLEAR NEXT TO GRID -->
       <div class="md:hidden px-2.5 py-1.5 border-b studio-divider flex items-center gap-1.5">
         <div class="grid grid-cols-4 gap-1 studio-well p-0.5 rounded-lg flex-1 min-w-0">
-          <button type="button" data-tab="draw" onclick="app.setMobileTab('draw')" class="mobile-tab-btn flex-1 py-1.5 px-2 rounded-md text-[11px] font-medium studio-chip-active transition flex items-center justify-center" title="Drawing" aria-label="Drawing">
+          <button type="button" data-action="set-mobile-tab" data-tab="draw" class="mobile-tab-btn flex-1 py-1.5 px-2 rounded-md text-[11px] font-medium studio-chip-active transition flex items-center justify-center" title="Drawing" aria-label="Drawing">
             <i class="fa-solid fa-paintbrush text-xs"></i>
           </button>
-          <button type="button" data-tab="palette" onclick="app.setMobileTab('palette')" class="mobile-tab-btn flex-1 py-1.5 px-2 rounded-md text-[11px] font-medium opacity-70 transition flex items-center justify-center" title="Palette" aria-label="Palette">
-            <span id="mobile-ink-dot" class="w-3.5 h-3.5 rounded-full border border-white/80 ring-1 ring-black/40 shadow-sm shrink-0" style="background-color: #6366f1;"></span>
+          <button type="button" data-action="set-mobile-tab" data-tab="palette" class="mobile-tab-btn flex-1 py-1.5 px-2 rounded-md text-[11px] font-medium opacity-70 transition flex items-center justify-center" title="Palette" aria-label="Palette">
+            <span id="mobile-ink-dot" class="w-3.5 h-3.5 rounded-full border border-white/80 ring-1 ring-black/40 shadow-xs shrink-0"></span>
           </button>
-          <button type="button" data-tab="effects" onclick="app.setMobileTab('effects')" class="mobile-tab-btn flex-1 py-1.5 px-2 rounded-md text-[11px] font-medium opacity-70 transition flex items-center justify-center" title="Effects" aria-label="Effects">
+          <button type="button" data-action="set-mobile-tab" data-tab="effects" class="mobile-tab-btn flex-1 py-1.5 px-2 rounded-md text-[11px] font-medium opacity-70 transition flex items-center justify-center" title="Effects" aria-label="Effects">
             <i class="fa-solid fa-atom text-xs"></i>
           </button>
-          <button type="button" data-tab="grid" onclick="app.setMobileTab('grid')" class="mobile-tab-btn flex-1 py-1.5 px-2 rounded-md text-[11px] font-medium opacity-70 transition flex items-center justify-center" title="Grid" aria-label="Grid">
+          <button type="button" data-action="set-mobile-tab" data-tab="grid" class="mobile-tab-btn flex-1 py-1.5 px-2 rounded-md text-[11px] font-medium opacity-70 transition flex items-center justify-center" title="Grid" aria-label="Grid">
             <i class="fa-solid fa-table-cells text-xs"></i>
           </button>
         </div>
 
         <div class="flex items-center gap-1 shrink-0">
-          <button type="button" onclick="app.undo()" class="w-7 h-7 rounded-lg studio-control text-[11px] flex items-center justify-center" title="Undo" aria-label="Undo">
+          <button type="button" data-action="undo" class="w-7 h-7 rounded-lg studio-control text-[11px] flex items-center justify-center" title="Undo" aria-label="Undo">
             <i class="fa-solid fa-rotate-left text-[11px]"></i>
           </button>
-          <button type="button" onclick="app.clearCanvas()" class="w-7 h-7 rounded-lg studio-danger-btn text-[11px] flex items-center justify-center" title="Clear Canvas" aria-label="Clear Canvas">
+          <button type="button" data-action="clear-canvas" class="w-7 h-7 rounded-lg studio-danger-btn text-[11px] flex items-center justify-center" title="Clear Canvas" aria-label="Clear Canvas">
             <i class="fa-solid fa-trash-can text-[11px]"></i>
           </button>
         </div>
@@ -217,19 +139,19 @@
         <div>
           <label class="text-[10px] font-code opacity-65 mb-1.5 block">Drawing</label>
           <div class="grid grid-cols-4 gap-1.5">
-            <button onclick="app.setTool('pencil')" id="tool-pencil" class="tool-btn p-2 rounded-lg studio-chip-active flex flex-col items-center justify-center space-y-1 transition">
+            <button type="button" data-action="set-tool" data-tool="pencil" id="tool-pencil" class="tool-btn p-2 rounded-lg studio-chip-active flex flex-col items-center justify-center space-y-1 transition">
               <i class="fa-solid fa-pencil text-xs"></i>
               <span class="text-[9px]">Pencil</span>
             </button>
-            <button onclick="app.setTool('line')" id="tool-line" class="tool-btn p-2 rounded-lg studio-well flex flex-col items-center justify-center space-y-1 transition">
+            <button type="button" data-action="set-tool" data-tool="line" id="tool-line" class="tool-btn p-2 rounded-lg studio-well flex flex-col items-center justify-center space-y-1 transition">
               <i class="fa-solid fa-slash text-xs"></i>
               <span class="text-[9px]">Line</span>
             </button>
-            <button onclick="app.setTool('bucket')" id="tool-bucket" class="tool-btn p-2 rounded-lg studio-well flex flex-col items-center justify-center space-y-1 transition">
+            <button type="button" data-action="set-tool" data-tool="bucket" id="tool-bucket" class="tool-btn p-2 rounded-lg studio-well flex flex-col items-center justify-center space-y-1 transition">
               <i class="fa-solid fa-fill-drip text-xs"></i>
               <span class="text-[9px]">Fill</span>
             </button>
-            <button onclick="app.setTool('eraser')" id="tool-eraser" class="tool-btn p-2 rounded-lg studio-well flex flex-col items-center justify-center space-y-1 transition">
+            <button type="button" data-action="set-tool" data-tool="eraser" id="tool-eraser" class="tool-btn p-2 rounded-lg studio-well flex flex-col items-center justify-center space-y-1 transition">
               <i class="fa-solid fa-eraser text-xs"></i>
               <span class="text-[9px]">Eraser</span>
             </button>
@@ -239,10 +161,10 @@
         <div>
           <label class="text-[10px] font-code opacity-65 mb-1.5 block">Axis</label>
           <div class="grid grid-cols-4 gap-1 studio-well p-1 rounded-lg">
-            <button id="sym-off" onclick="app.setSymmetry('off')" class="sym-btn py-1 rounded-md text-xs studio-chip-active transition">Off</button>
-            <button id="sym-x" onclick="app.setSymmetry('x')" class="sym-btn py-1 rounded-md text-xs opacity-70 hover:opacity-100 transition">X</button>
-            <button id="sym-y" onclick="app.setSymmetry('y')" class="sym-btn py-1 rounded-md text-xs opacity-70 hover:opacity-100 transition">Y</button>
-            <button id="sym-quad" onclick="app.setSymmetry('quad')" class="sym-btn py-1 rounded-md text-xs opacity-70 hover:opacity-100 transition">X &amp; Y</button>
+            <button type="button" id="sym-off" data-action="set-symmetry" data-symmetry="off" class="sym-btn py-1 rounded-md text-xs studio-chip-active transition">Off</button>
+            <button type="button" id="sym-x" data-action="set-symmetry" data-symmetry="x" class="sym-btn py-1 rounded-md text-xs opacity-70 hover:opacity-100 transition">X</button>
+            <button type="button" id="sym-y" data-action="set-symmetry" data-symmetry="y" class="sym-btn py-1 rounded-md text-xs opacity-70 hover:opacity-100 transition">Y</button>
+            <button type="button" id="sym-quad" data-action="set-symmetry" data-symmetry="quad" class="sym-btn py-1 rounded-md text-xs opacity-70 hover:opacity-100 transition">X &amp; Y</button>
           </div>
         </div>
       </div>
@@ -252,8 +174,8 @@
         <label class="text-[10px] font-code opacity-65 block">Effects</label>
 
         <div class="grid grid-cols-2 gap-1.5">
-          <button onclick="app.setBehavior('sand')" id="behavior-sand" class="behavior-btn p-2 rounded-lg studio-well text-left transition flex items-center space-x-2">
-            <div class="p-1.5 rounded bg-amber-500/15 text-amber-500 shrink-0">
+          <button type="button" data-action="set-behavior" data-behavior="sand" id="behavior-sand" class="behavior-btn p-2 rounded-lg studio-well text-left transition flex items-center space-x-2">
+            <div class="p-1.5 rounded-sm bg-amber-500/15 text-amber-500 shrink-0">
               <i class="fa-solid fa-hourglass-half text-[10px]"></i>
             </div>
             <div class="min-w-0">
@@ -262,8 +184,8 @@
             </div>
           </button>
 
-          <button onclick="app.setBehavior('glitch')" id="behavior-glitch" class="behavior-btn p-2 rounded-lg studio-well text-left transition flex items-center space-x-2">
-            <div class="p-1.5 rounded bg-emerald-500/15 text-emerald-500 shrink-0">
+          <button type="button" data-action="set-behavior" data-behavior="glitch" id="behavior-glitch" class="behavior-btn p-2 rounded-lg studio-well text-left transition flex items-center space-x-2">
+            <div class="p-1.5 rounded-sm bg-emerald-500/15 text-emerald-500 shrink-0">
               <i class="fa-solid fa-wave-square text-[10px]"></i>
             </div>
             <div class="min-w-0">
@@ -272,8 +194,8 @@
             </div>
           </button>
 
-          <button onclick="app.setBehavior('ember')" id="behavior-ember" class="behavior-btn p-2 rounded-lg studio-well text-left transition flex items-center space-x-2">
-            <div class="p-1.5 rounded bg-rose-500/15 text-rose-500 shrink-0">
+          <button type="button" data-action="set-behavior" data-behavior="ember" id="behavior-ember" class="behavior-btn p-2 rounded-lg studio-well text-left transition flex items-center space-x-2">
+            <div class="p-1.5 rounded-sm bg-rose-500/15 text-rose-500 shrink-0">
               <i class="fa-solid fa-fire-flame-curved text-[10px]"></i>
             </div>
             <div class="min-w-0">
@@ -282,8 +204,8 @@
             </div>
           </button>
 
-          <button onclick="app.setBehavior('wave')" id="behavior-wave" class="behavior-btn p-2 rounded-lg studio-well text-left transition flex items-center space-x-2">
-            <div class="p-1.5 rounded bg-cyan-500/15 text-cyan-500 shrink-0">
+          <button type="button" data-action="set-behavior" data-behavior="wave" id="behavior-wave" class="behavior-btn p-2 rounded-lg studio-well text-left transition flex items-center space-x-2">
+            <div class="p-1.5 rounded-sm bg-cyan-500/15 text-cyan-500 shrink-0">
               <i class="fa-solid fa-water text-[10px]"></i>
             </div>
             <div class="min-w-0">
@@ -299,33 +221,33 @@
         <div class="flex justify-between items-center">
           <label for="select-preset-palette-btn" class="text-[10px] font-code opacity-65">Palette</label>
           <div id="palette-dropdown" class="relative">
-            <button id="select-preset-palette-btn" type="button" onclick="app.toggleDropdown('palette-menu', event)" aria-haspopup="listbox" aria-expanded="false" class="studio-control text-[10px] rounded px-2 py-0.5 focus:outline-none flex items-center gap-1.5">
-              <span id="select-preset-palette-label">Midnight Neon</span>
+            <button id="select-preset-palette-btn" type="button" data-action="toggle-dropdown" data-menu="palette-menu" aria-haspopup="listbox" aria-expanded="false" class="studio-control text-[10px] rounded-sm px-2 py-0.5 focus:outline-none flex items-center gap-1.5">
+              <span id="select-preset-palette-label"></span>
               <i class="fa-solid fa-chevron-down text-[8px] opacity-65"></i>
             </button>
 
-            <div id="palette-menu" role="listbox" class="hidden absolute right-0 bottom-full mb-1.5 md:bottom-auto md:top-full md:mt-1.5 w-44 studio-panel border rounded-lg shadow-2xl p-1 z-50 max-h-60 overflow-y-auto space-y-0.5">
-              <button type="button" data-value="day" onclick="app.selectPaletteOption('day')" class="w-full text-left text-[11px] px-2 py-1 rounded transition">Daylight Paper</button>
-              <button type="button" data-value="night" onclick="app.selectPaletteOption('night')" class="w-full text-left text-[11px] px-2 py-1 rounded transition">Midnight Neon</button>
-              <button type="button" data-value="cyber" onclick="app.selectPaletteOption('cyber')" class="w-full text-left text-[11px] px-2 py-1 rounded transition">Cyber Matrix</button>
-              <button type="button" data-value="pastel" onclick="app.selectPaletteOption('pastel')" class="w-full text-left text-[11px] px-2 py-1 rounded transition">Pastel Chalk</button>
-              <button type="button" data-value="gbc" onclick="app.selectPaletteOption('gbc')" class="w-full text-left text-[11px] px-2 py-1 rounded transition">Game Boy Kiwi</button>
-              <button type="button" data-value="tv" onclick="app.selectPaletteOption('tv')" class="w-full text-left text-[11px] px-2 py-1 rounded transition">Philips Silver</button>
-              <button type="button" data-value="psp" onclick="app.selectPaletteOption('psp')" class="w-full text-left text-[11px] px-2 py-1 rounded transition">PSP Gloss</button>
-              <button type="button" data-value="lenovo" onclick="app.selectPaletteOption('lenovo')" class="w-full text-left text-[11px] px-2 py-1 rounded transition">Lenovo Slate</button>
-            </div>
+            <div id="palette-menu" role="listbox" class="hidden absolute right-0 bottom-full mb-1.5 md:bottom-auto md:top-full md:mt-1.5 w-44 studio-panel border rounded-lg shadow-2xl p-1 z-50 max-h-60 overflow-y-auto space-y-0.5"></div>
           </div>
         </div>
 
-        <div id="palette-swatches" class="grid grid-cols-8 gap-1.5 p-2 studio-well rounded-lg"></div>
+        <div id="palette-swatches" class="grid grid-cols-8 gap-1.5 p-2 studio-well rounded-lg">
+          <span class="rounded-sm palette-swatch opacity-0" aria-hidden="true"></span>
+          <span class="rounded-sm palette-swatch opacity-0" aria-hidden="true"></span>
+          <span class="rounded-sm palette-swatch opacity-0" aria-hidden="true"></span>
+          <span class="rounded-sm palette-swatch opacity-0" aria-hidden="true"></span>
+          <span class="rounded-sm palette-swatch opacity-0" aria-hidden="true"></span>
+          <span class="rounded-sm palette-swatch opacity-0" aria-hidden="true"></span>
+          <span class="rounded-sm palette-swatch opacity-0" aria-hidden="true"></span>
+          <span class="rounded-sm palette-swatch opacity-0" aria-hidden="true"></span>
+        </div>
 
         <!-- Custom Desktop-Style 2D Square + 1-Line Hue Bar + Hex Picker -->
         <div id="color-picker-wrapper" class="relative">
           <div class="flex items-center justify-between studio-well p-2 rounded-lg">
             <span class="text-xs font-code opacity-80">Colour</span>
             <div class="flex items-center space-x-2">
-              <button type="button" id="btn-color-swatch" onclick="app.toggleDropdown('popover-color-picker', event)" aria-expanded="false" class="w-7 h-7 rounded border studio-divider shadow-sm cursor-pointer shrink-0" style="background-color: #6366f1;" aria-label="Open Colour Picker"></button>
-              <input type="text" id="input-hex-code" value="#6366F1" maxlength="7" spellcheck="false" onchange="app.applyHexInput(this.value)" class="w-20 px-1.5 py-0.5 rounded studio-control text-xs font-code uppercase text-center focus:outline-none" aria-label="Hex Colour Code" />
+              <button type="button" id="btn-color-swatch" data-action="toggle-dropdown" data-menu="popover-color-picker" aria-expanded="false" class="w-7 h-7 rounded-sm border studio-divider shadow-xs cursor-pointer shrink-0" aria-label="Open Colour Picker"></button>
+              <input type="text" id="input-hex-code" value="" maxlength="7" spellcheck="false" class="w-20 px-1.5 py-0.5 rounded-sm studio-control text-xs font-code uppercase text-center focus:outline-none" aria-label="Hex Colour Code" />
             </div>
           </div>
 
@@ -339,7 +261,7 @@
 
             <!-- 1-Line Hue Slider Bar -->
             <div id="cp-hue-bar" class="relative w-full h-3.5 rounded-full border studio-divider cursor-pointer select-none" style="background: linear-gradient(to right, #ff0000 0%, #ffff00 17%, #00ff00 33%, #00ffff 50%, #0000ff 67%, #ff00ff 83%, #ff0000 100%); touch-action: none;">
-              <div id="cp-hue-thumb" class="w-4 h-4 rounded-full bg-white border-2 border-slate-900 shadow -translate-x-1/2 -translate-y-1/2 top-1/2 pointer-events-none absolute" style="left: 66%;"></div>
+              <div id="cp-hue-thumb" class="w-4 h-4 rounded-full bg-white border-2 border-slate-900 shadow-sm -translate-x-1/2 -translate-y-1/2 top-1/2 pointer-events-none absolute" style="left: 66%;"></div>
             </div>
           </div>
         </div>
@@ -350,25 +272,25 @@
         <div class="flex items-center justify-between">
           <label class="text-[10px] font-code opacity-70">Grid Size</label>
           <div class="flex items-center space-x-1">
-            <button onclick="app.setGridSize(16)" id="grid-size-16" class="px-2 py-0.5 rounded text-xs studio-well opacity-70 hover:opacity-100 transition">16x16</button>
-            <button onclick="app.setGridSize(32)" id="grid-size-32" class="px-2 py-0.5 rounded text-xs studio-well opacity-70 hover:opacity-100 transition">32x32</button>
-            <button onclick="app.setGridSize(48)" id="grid-size-48" class="px-2 py-0.5 rounded text-xs studio-well opacity-70 hover:opacity-100 transition">48x48</button>
+            <button type="button" data-action="set-grid-size" data-size="16" id="grid-size-16" class="px-2 py-0.5 rounded-sm text-xs studio-well opacity-70 hover:opacity-100 transition">16x16</button>
+            <button type="button" data-action="set-grid-size" data-size="32" id="grid-size-32" class="px-2 py-0.5 rounded-sm text-xs studio-well opacity-70 hover:opacity-100 transition">32x32</button>
+            <button type="button" data-action="set-grid-size" data-size="48" id="grid-size-48" class="px-2 py-0.5 rounded-sm text-xs studio-well opacity-70 hover:opacity-100 transition">48x48</button>
           </div>
         </div>
 
         <div class="flex items-center justify-between">
           <span class="text-[10px] font-code opacity-70">Gridlines</span>
-          <button id="btn-toggle-gridlines" onclick="app.toggleGridlines()" class="px-2.5 py-0.5 rounded studio-control text-xs font-code font-semibold studio-accent-text">
+          <button type="button" id="btn-toggle-gridlines" data-action="toggle-gridlines" class="px-2.5 py-0.5 rounded-sm studio-control text-xs font-code font-semibold studio-accent-text">
             Off
           </button>
         </div>
 
         <div class="pt-1 hidden md:grid grid-cols-2 gap-2">
-          <button onclick="app.undo()" class="px-3 py-1.5 rounded-lg studio-control text-xs font-medium transition flex items-center justify-center space-x-1.5">
+          <button type="button" data-action="undo" class="px-3 py-1.5 rounded-lg studio-control text-xs font-medium transition flex items-center justify-center space-x-1.5">
             <i class="fa-solid fa-rotate-left"></i>
             <span>Undo</span>
           </button>
-          <button onclick="app.clearCanvas()" class="px-3 py-1.5 rounded-lg studio-danger-btn text-xs font-medium transition flex items-center justify-center space-x-1.5">
+          <button type="button" data-action="clear-canvas" class="px-3 py-1.5 rounded-lg studio-danger-btn text-xs font-medium transition flex items-center justify-center space-x-1.5">
             <i class="fa-solid fa-trash-can"></i>
             <span>Clear</span>
           </button>
@@ -419,8 +341,8 @@
 
             <div class="shell-hardware-el w-full mt-1.5 lg:mt-3 flex items-center justify-between px-3 lg:px-6 pointer-events-none" aria-hidden="true">
               <div class="flex space-x-2 transform -rotate-12">
-                <div class="w-7 lg:w-8 h-2.5 lg:h-3 rounded-full bg-slate-700 border border-slate-900 shadow flex items-center justify-center text-[6px] lg:text-[7px] font-pixel text-slate-300">SELECT</div>
-                <div class="w-7 lg:w-8 h-2.5 lg:h-3 rounded-full bg-slate-700 border border-slate-900 shadow flex items-center justify-center text-[6px] lg:text-[7px] font-pixel text-slate-300">START</div>
+                <div class="w-7 lg:w-8 h-2.5 lg:h-3 rounded-full bg-slate-700 border border-slate-900 shadow-sm flex items-center justify-center text-[6px] lg:text-[7px] font-pixel text-slate-300">SELECT</div>
+                <div class="w-7 lg:w-8 h-2.5 lg:h-3 rounded-full bg-slate-700 border border-slate-900 shadow-sm flex items-center justify-center text-[6px] lg:text-[7px] font-pixel text-slate-300">START</div>
               </div>
               <div class="flex space-x-1.5">
                 <div class="speaker-slit"></div>
@@ -434,8 +356,8 @@
           <div id="shell-tv" class="shell-tv p-2 lg:p-5 flex flex-col items-center justify-between relative shadow-2xl max-w-full">
             <div class="shell-hardware-el w-full flex items-center justify-end px-2.5 lg:px-3 pb-1 lg:pb-2 font-mono pointer-events-none" aria-hidden="true">
               <div class="flex items-center space-x-2">
-                <span class="text-[8px] lg:text-[9px] font-bold text-zinc-100 drop-shadow-sm">POWER</span>
-                <span class="w-3 h-3 lg:w-3.5 lg:h-3.5 rounded-full bg-emerald-500 border border-slate-900 shadow-sm animate-pulse inline-block"></span>
+                <span class="text-[8px] lg:text-[9px] font-bold text-zinc-100 drop-shadow-xs">POWER</span>
+                <span class="w-3 h-3 lg:w-3.5 lg:h-3.5 rounded-full bg-emerald-500 border border-slate-900 shadow-xs animate-pulse inline-block"></span>
               </div>
             </div>
 
@@ -460,11 +382,11 @@
               </div>
 
               <div class="flex flex-nowrap justify-center items-center gap-1 lg:gap-1.5 font-osd">
-                <span class="px-1.5 lg:px-2 py-0.5 lg:py-1 bg-slate-700 text-white rounded text-[9px] lg:text-[11px] font-bold border border-slate-900 shadow">MENU</span>
-                <span class="px-1.5 lg:px-2 py-0.5 lg:py-1 bg-slate-700 text-white rounded text-[9px] lg:text-[11px] font-bold border border-slate-900 shadow">P/CH-</span>
-                <span class="px-1.5 lg:px-2 py-0.5 lg:py-1 bg-slate-700 text-white rounded text-[9px] lg:text-[11px] font-bold border border-slate-900 shadow">P/CH+</span>
-                <span class="px-1.5 lg:px-2 py-0.5 lg:py-1 bg-slate-700 text-white rounded text-[9px] lg:text-[11px] font-bold border border-slate-900 shadow">VOL-</span>
-                <span class="px-1.5 lg:px-2 py-0.5 lg:py-1 bg-slate-700 text-white rounded text-[9px] lg:text-[11px] font-bold border border-slate-900 shadow">VOL+</span>
+                <span class="px-1.5 lg:px-2 py-0.5 lg:py-1 bg-slate-700 text-white rounded-sm text-[9px] lg:text-[11px] font-bold border border-slate-900 shadow-sm">MENU</span>
+                <span class="px-1.5 lg:px-2 py-0.5 lg:py-1 bg-slate-700 text-white rounded-sm text-[9px] lg:text-[11px] font-bold border border-slate-900 shadow-sm">P/CH-</span>
+                <span class="px-1.5 lg:px-2 py-0.5 lg:py-1 bg-slate-700 text-white rounded-sm text-[9px] lg:text-[11px] font-bold border border-slate-900 shadow-sm">P/CH+</span>
+                <span class="px-1.5 lg:px-2 py-0.5 lg:py-1 bg-slate-700 text-white rounded-sm text-[9px] lg:text-[11px] font-bold border border-slate-900 shadow-sm">VOL-</span>
+                <span class="px-1.5 lg:px-2 py-0.5 lg:py-1 bg-slate-700 text-white rounded-sm text-[9px] lg:text-[11px] font-bold border border-slate-900 shadow-sm">VOL+</span>
               </div>
 
               <div class="flex items-center space-x-2 lg:space-x-3 shrink-0">
@@ -492,7 +414,7 @@
                   <span class="w-1.5 h-1.5 rounded-full bg-slate-500 inline-block"></span>
                 </div>
 
-                <div class="canvas-container crt-screen-wrapper hw-screen-box relative aspect-square flex items-center justify-center bg-slate-950 rounded border border-slate-800 overflow-hidden shadow-inner">
+                <div class="canvas-container crt-screen-wrapper hw-screen-box relative aspect-square flex items-center justify-center bg-slate-950 rounded-sm border border-slate-800 overflow-hidden shadow-inner">
                   <div class="screen-glare"></div>
                   <canvas id="canvas-lenovo" class="w-full h-full object-contain"></canvas>
                 </div>
@@ -512,7 +434,7 @@
             <!-- Dark-Grey Chiclet Keyboard & Trackpad Deck (Purely Decorative) -->
             <div class="shell-hardware-el lenovo-deck w-full p-1.5 lg:p-3 flex flex-col items-center space-y-1.5 lg:space-y-2 shadow-xl font-code pointer-events-none" aria-hidden="true">
               <!-- Recessed Keyboard Well -->
-              <div class="lenovo-kb-well w-full p-1 lg:p-1.5 rounded space-y-1">
+              <div class="lenovo-kb-well w-full p-1 lg:p-1.5 rounded-sm space-y-1">
                 <!-- Row 1: Top Chiclet Keys -->
                 <div class="grid grid-cols-12 gap-0.5 lg:gap-1">
                   <span class="lenovo-key h-1.5 lg:h-2.5 rounded-[2px]"></span>
@@ -560,9 +482,9 @@
               <div class="w-full flex items-center justify-start">
                 <div class="w-[80%] flex flex-col items-center space-y-0.5 lg:space-y-1">
                   <div class="flex space-x-1">
-                    <span class="w-6 lg:w-8 h-1 lg:h-1.5 rounded-sm bg-[#16181d] border border-[#3a3f4a]/50"></span>
-                    <span class="w-2.5 lg:w-3 h-1 lg:h-1.5 rounded-sm bg-rose-600"></span>
-                    <span class="w-6 lg:w-8 h-1 lg:h-1.5 rounded-sm bg-[#16181d] border border-[#3a3f4a]/50"></span>
+                    <span class="w-6 lg:w-8 h-1 lg:h-1.5 rounded-xs bg-[#16181d] border border-[#3a3f4a]/50"></span>
+                    <span class="w-2.5 lg:w-3 h-1 lg:h-1.5 rounded-xs bg-rose-600"></span>
+                    <span class="w-6 lg:w-8 h-1 lg:h-1.5 rounded-xs bg-[#16181d] border border-[#3a3f4a]/50"></span>
                   </div>
                   <div class="lenovo-trackpad"></div>
                 </div>
@@ -589,7 +511,7 @@
               <!-- Center Screen Bezel + Flush Integrated Control Bar -->
               <div class="psp-center-unit flex flex-col items-center justify-center relative shrink-0">
                 <div class="psp-screen-bezel p-1.5 lg:p-3 flex flex-col items-center justify-center relative">
-                  <div class="canvas-container crt-screen-wrapper hw-screen-box relative aspect-square flex items-center justify-center bg-black rounded border border-zinc-800 overflow-hidden shadow-inner">
+                  <div class="canvas-container crt-screen-wrapper hw-screen-box relative aspect-square flex items-center justify-center bg-black rounded-sm border border-zinc-800 overflow-hidden shadow-inner">
                     <div class="screen-glare"></div>
                     <canvas id="canvas-psp" class="w-full h-full object-contain"></canvas>
                   </div>
@@ -635,12 +557,12 @@
 
           <!-- Action Dock Below Frame -->
           <div class="mt-3.5 lg:mt-5 flex flex-nowrap items-center justify-center gap-2.5 z-10 action-dock">
-            <button onclick="app.startReplay()" class="px-3.5 py-1.5 rounded-lg studio-control text-xs font-medium shadow-md transition flex items-center space-x-1.5 whitespace-nowrap">
+            <button type="button" data-action="start-replay" class="px-3.5 py-1.5 rounded-lg studio-control text-xs font-medium shadow-md transition flex items-center space-x-1.5 whitespace-nowrap">
               <i class="fa-solid fa-play opacity-80"></i>
               <span>Replay Time-Lapse</span>
             </button>
 
-            <button onclick="app.openSouvenirModal()" class="px-3.5 py-1.5 rounded-lg theme-btn-accent text-xs font-bold shadow-md hover:brightness-110 transition flex items-center space-x-1.5 whitespace-nowrap">
+            <button type="button" data-action="open-souvenir" class="px-3.5 py-1.5 rounded-lg theme-btn-accent text-xs font-bold shadow-md hover:brightness-110 transition flex items-center space-x-1.5 whitespace-nowrap">
               <i class="fa-solid fa-stamp"></i>
               <span>Souvenir Card</span>
             </button>
@@ -660,101 +582,15 @@
     </div>
   </main>
 
-  <script>
-    (function () {
-      var boot = window.__AAB_BOOT__;
-      if (!boot) return;
-
-      var themeLabels = {
-        day: 'Day', night: 'Night', cyber: 'Cyber', pastel: 'Pastel',
-        gbc: 'Game Boy Color-Style', tv: '14" CRT Philips-Style', psp: 'PSP-Style', lenovo: '11" Lenovo-Style'
-      };
-      var paletteLabels = {
-        day: 'Daylight Paper', night: 'Midnight Neon', cyber: 'Cyber Matrix', pastel: 'Pastel Chalk',
-        gbc: 'Game Boy Kiwi', tv: 'Philips Silver', psp: 'PSP Gloss', lenovo: 'Lenovo Slate'
-      };
-
-      var themeLabel = document.getElementById('select-theme-label');
-      if (themeLabel) themeLabel.textContent = themeLabels[boot.theme] || 'Night';
-      document.querySelectorAll('#theme-menu [data-value]').forEach(function (el) {
-        if (el.dataset.value === boot.theme) el.classList.add('studio-chip-active');
-      });
-
-      var paletteLabel = document.getElementById('select-preset-palette-label');
-      if (paletteLabel) paletteLabel.textContent = paletteLabels[boot.palette] || 'Midnight Neon';
-      document.querySelectorAll('#palette-menu [data-value]').forEach(function (el) {
-        if (el.dataset.value === boot.palette) el.classList.add('studio-chip-active');
-      });
-
-      var swatchBox = document.getElementById('palette-swatches');
-      if (swatchBox && Array.isArray(boot.colors)) {
-        boot.colors.forEach(function (hex) {
-          var btn = document.createElement('button');
-          btn.className = 'rounded palette-swatch hover:scale-110 transition shadow-sm';
-          btn.style.backgroundColor = hex;
-          swatchBox.appendChild(btn);
-        });
-      }
-
-      var swatchBtn = document.getElementById('btn-color-swatch');
-      if (swatchBtn) swatchBtn.style.backgroundColor = boot.color;
-
-      var hexInput = document.getElementById('input-hex-code');
-      if (hexInput) hexInput.value = boot.color.toUpperCase();
-
-      var mobileDot = document.getElementById('mobile-ink-dot');
-      if (mobileDot) mobileDot.style.backgroundColor = boot.color;
-
-      ['off', 'x', 'y', 'quad'].forEach(function (mode) {
-        var btn = document.getElementById('sym-' + mode);
-        if (btn) {
-          btn.className = mode === boot.symmetry
-            ? 'sym-btn py-1 rounded-md text-xs studio-chip-active transition'
-            : 'sym-btn py-1 rounded-md text-xs opacity-70 hover:opacity-100 transition';
-        }
-      });
-
-      [16, 32, 48].forEach(function (size) {
-        var btn = document.getElementById('grid-size-' + size);
-        if (btn) {
-          btn.className = (boot.showGridlines && size === boot.gridSize)
-            ? 'px-2 py-0.5 rounded text-xs studio-chip-active transition'
-            : 'px-2 py-0.5 rounded text-xs studio-well opacity-70 hover:opacity-100 transition';
-        }
-      });
-
-      var gridBtn = document.getElementById('btn-toggle-gridlines');
-      if (gridBtn) gridBtn.textContent = boot.showGridlines ? 'On' : 'Off';
-
-      var statusCoords = document.getElementById('status-coords');
-      if (statusCoords) statusCoords.textContent = boot.showGridlines ? 'X: 0, Y: 0' : 'X: 0, Y: 0 (Freehand)';
-
-      var viewport = document.getElementById('hardware-viewport');
-      if (viewport && boot.crtEnabled) viewport.classList.add('crt-active');
-
-      var crtIcon = document.getElementById('icon-crt');
-      if (crtIcon) {
-        crtIcon.className = boot.crtEnabled
-          ? 'fa-solid fa-tv text-sky-500'
-          : 'fa-solid fa-tv text-sky-500 opacity-50';
-      }
-
-      var audioIcon = document.getElementById('icon-audio');
-      if (audioIcon && !boot.audioEnabled) {
-        audioIcon.className = 'fa-solid fa-volume-xmark opacity-50';
-      }
-    })();
-  </script>
-
   <!-- MODALS -->
   <div id="modal-builders-byte" class="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4 overflow-y-auto hidden">
     <div class="studio-panel w-full max-w-lg rounded-xl p-5 md:p-7 shadow-2xl relative my-auto">
-      <button onclick="app.closeModal('modal-builders-byte')" class="absolute top-4 right-4 w-8 h-8 rounded-lg studio-control flex items-center justify-center text-xs" aria-label="Close Builder's Byte">
+      <button type="button" data-action="close-modal" data-modal="modal-builders-byte" class="absolute top-4 right-4 w-8 h-8 rounded-lg studio-control flex items-center justify-center text-xs" aria-label="Close Builder's Byte">
         <i class="fa-solid fa-xmark"></i>
       </button>
 
       <div class="space-y-4">
-        <div class="inline-flex items-center space-x-2 px-2.5 py-1 rounded studio-well text-xs font-code">
+        <div class="inline-flex items-center space-x-2 px-2.5 py-1 rounded-sm studio-well text-xs font-code">
           <i class="fa-solid fa-microchip"></i>
           <span>Builder's Byte</span>
         </div>
@@ -784,7 +620,7 @@
 
   <div id="modal-souvenir" class="fixed inset-0 bg-black/85 z-50 flex items-center justify-center p-4 overflow-y-auto hidden">
     <div class="studio-panel w-full max-w-xl rounded-xl p-5 md:p-6 shadow-2xl relative my-auto">
-      <button onclick="app.closeModal('modal-souvenir')" class="absolute top-4 right-4 w-8 h-8 rounded-lg studio-control flex items-center justify-center text-xs z-10">
+      <button type="button" data-action="close-modal" data-modal="modal-souvenir" class="absolute top-4 right-4 w-8 h-8 rounded-lg studio-control flex items-center justify-center text-xs z-10" aria-label="Close Souvenir Card">
         <i class="fa-solid fa-xmark"></i>
       </button>
 
@@ -795,7 +631,7 @@
       <div id="souvenir-card-container" class="border rounded-lg p-4 md:p-5 shadow-inner space-y-4">
         <div id="souvenir-card-header" class="flex items-center justify-between gap-2 border-b pb-3">
           <div class="flex items-center space-x-2 min-w-0">
-            <div id="souvenir-title-dot" class="w-2.5 h-2.5 rounded-sm shrink-0"></div>
+            <div id="souvenir-title-dot" class="w-2.5 h-2.5 rounded-xs shrink-0"></div>
             <span class="text-sm md:text-base font-bold truncate" id="souvenir-card-title">An Artistic Bit • Night</span>
           </div>
           <span id="souvenir-timestamp" class="text-[11px] shrink-0">2026.11.27</span>
@@ -808,22 +644,22 @@
         </div>
 
         <div class="grid grid-cols-2 gap-2.5 text-left">
-          <div class="souvenir-stat-box p-2.5 rounded border">
+          <div class="souvenir-stat-box p-2.5 rounded-sm border">
             <div class="souvenir-stat-label text-[10px] opacity-65 uppercase tracking-wider">Active Pixels</div>
             <div id="souvenir-pixels" class="souvenir-stat-value text-xs md:text-sm font-bold">0</div>
           </div>
-          <div class="souvenir-stat-box p-2.5 rounded border">
+          <div class="souvenir-stat-box p-2.5 rounded-sm border">
             <div class="souvenir-stat-label text-[10px] opacity-65 uppercase tracking-wider">Canvas Mode</div>
             <div id="souvenir-res" class="souvenir-stat-value text-xs md:text-sm font-bold">Freehand (256x256)</div>
           </div>
-          <div class="souvenir-stat-box p-2.5 rounded border">
+          <div class="souvenir-stat-box p-2.5 rounded-sm border">
             <div class="souvenir-stat-label text-[10px] opacity-65 uppercase tracking-wider">Dominant Hue</div>
             <div id="souvenir-dominant" class="souvenir-stat-value text-xs md:text-sm font-bold flex items-center space-x-1.5">
               <span id="souvenir-dominant-swatch" class="w-2.5 h-2.5 rounded-full inline-block shrink-0 bg-indigo-500"></span>
               <span id="souvenir-dominant-hex">#6366F1</span>
             </div>
           </div>
-          <div class="souvenir-stat-box p-2.5 rounded border">
+          <div class="souvenir-stat-box p-2.5 rounded-sm border">
             <div class="souvenir-stat-label text-[10px] opacity-65 uppercase tracking-wider">Entropy Score</div>
             <div id="souvenir-entropy" class="souvenir-stat-value text-xs md:text-sm font-bold">0.00 bits</div>
           </div>
@@ -831,10 +667,10 @@
       </div>
 
       <div class="mt-4 md:mt-5 flex items-center justify-end space-x-3">
-        <button onclick="app.closeModal('modal-souvenir')" class="px-4 py-2 rounded-lg studio-control text-xs font-medium">
+        <button type="button" data-action="close-modal" data-modal="modal-souvenir" class="px-4 py-2 rounded-lg studio-control text-xs font-medium">
           Close
         </button>
-        <button onclick="app.downloadSouvenirCard()" class="px-5 py-2 rounded-lg theme-btn-accent font-bold text-xs shadow transition flex items-center space-x-2">
+        <button type="button" data-action="download-souvenir" class="px-5 py-2 rounded-lg theme-btn-accent font-bold text-xs shadow-sm transition flex items-center space-x-2">
           <i class="fa-solid fa-download"></i>
           <span>Download</span>
         </button>
@@ -844,12 +680,12 @@
 
   <div id="modal-devtools" class="fixed inset-0 bg-black/85 z-50 flex items-center justify-center p-4 overflow-y-auto hidden">
     <div class="studio-panel w-full max-w-lg rounded-xl p-5 md:p-6 shadow-2xl relative my-auto">
-      <button onclick="app.closeModal('modal-devtools')" class="absolute top-4 right-4 w-8 h-8 rounded-lg studio-control flex items-center justify-center text-xs">
+      <button type="button" data-action="close-modal" data-modal="modal-devtools" class="absolute top-4 right-4 w-8 h-8 rounded-lg studio-control flex items-center justify-center text-xs" aria-label="Close Developer Tools">
         <i class="fa-solid fa-xmark"></i>
       </button>
 
       <div class="space-y-4">
-        <div class="inline-flex items-center space-x-2 px-2.5 py-1 rounded studio-well text-xs font-code">
+        <div class="inline-flex items-center space-x-2 px-2.5 py-1 rounded-sm studio-well text-xs font-code">
           <i class="fa-solid fa-code text-emerald-500"></i>
           <span>Developer Tools</span>
         </div>
@@ -866,11 +702,11 @@
               <span class="text-[10px] font-code opacity-60">[[color,...],...]</span>
             </div>
             <div class="flex space-x-2">
-              <button onclick="app.copyMatrixJSON()" class="flex-1 px-3 py-1.5 rounded-lg studio-control text-xs font-code transition flex items-center justify-center space-x-1.5">
+              <button type="button" data-action="copy-json" class="flex-1 px-3 py-1.5 rounded-lg studio-control text-xs font-code transition flex items-center justify-center space-x-1.5">
                 <i class="fa-solid fa-copy"></i>
                 <span id="label-copy-json">Copy JSON</span>
               </button>
-              <button onclick="app.downloadMatrixJSON()" class="flex-1 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-code transition flex items-center justify-center space-x-1.5">
+              <button type="button" data-action="download-json" class="flex-1 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-code transition flex items-center justify-center space-x-1.5">
                 <i class="fa-solid fa-file-arrow-down"></i>
                 <span>Download .JSON</span>
               </button>
@@ -882,7 +718,7 @@
               <span class="text-xs font-bold font-code text-sky-500">Scaled Sprite PNG</span>
               <div class="flex items-center space-x-1 text-[11px] font-code">
                 <span>Scale:</span>
-                <select id="select-sprite-scale" class="studio-control rounded px-1 text-xs">
+                <select id="select-sprite-scale" class="studio-control rounded-sm px-1 text-xs">
                   <option value="1">1x (Native)</option>
                   <option value="4">4x (128px)</option>
                   <option value="8" selected>8x (256px)</option>
@@ -890,7 +726,7 @@
                 </select>
               </div>
             </div>
-            <button onclick="app.downloadSpritePNG()" class="w-full px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-code transition flex items-center justify-center space-x-1.5">
+            <button type="button" data-action="download-sprite" class="w-full px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-code transition flex items-center justify-center space-x-1.5">
               <i class="fa-solid fa-image"></i>
               <span>Export Clean Sprite PNG</span>
             </button>
@@ -898,7 +734,7 @@
         </div>
 
         <div class="pt-2 flex justify-end">
-          <button onclick="app.closeModal('modal-devtools')" class="px-4 py-2 rounded-lg studio-control text-xs font-medium">
+          <button type="button" data-action="close-modal" data-modal="modal-devtools" class="px-4 py-2 rounded-lg studio-control text-xs font-medium">
             Done
           </button>
         </div>
@@ -910,7 +746,7 @@
     <div class="studio-panel px-6 py-2.5 rounded-full text-xs font-code shadow-2xl flex items-center space-x-3 pointer-events-auto">
       <div class="w-2 h-2 rounded-full bg-rose-500 animate-ping"></div>
       <span>Replaying Time-Lapse...</span>
-      <button onclick="app.stopReplay(true)" class="ml-2 px-2 py-0.5 rounded bg-rose-500/20 text-rose-400 hover:bg-rose-500/40 text-[10px]">Stop</button>
+      <button type="button" data-action="stop-replay" class="ml-2 px-2 py-0.5 rounded-sm bg-rose-500/20 text-rose-400 hover:bg-rose-500/40 text-[10px]">Stop</button>
     </div>
   </div>
 

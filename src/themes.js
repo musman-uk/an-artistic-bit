@@ -9,6 +9,17 @@ export const PALETTES = {
   lenovo: ['#cbd5e1', '#2563eb', '#0d9488', '#d97706', '#e11d48', '#64748b', '#f8fafc', '#18181b']
 };
 
+export const PALETTE_TITLES = {
+  day: 'Daylight Paper',
+  night: 'Midnight Neon',
+  cyber: 'Cyber Matrix',
+  pastel: 'Pastel Chalk',
+  gbc: 'Game Boy Kiwi',
+  tv: 'Philips Silver',
+  psp: 'PSP Gloss',
+  lenovo: 'Lenovo Slate'
+};
+
 export const THEME_TITLES = {
   day: "Day",
   night: "Night",

@@ -1,7 +1,7 @@
+import { PALETTES, THEME_TITLES, THEME_DEFAULT_PALETTES } from './themes.js';
+
 const STORAGE_KEY = 'an_artistic_bit_state_v1';
 export const FREEHAND_RESOLUTION = 256;
-
-const VALID_THEMES = ['day', 'night', 'cyber', 'pastel', 'gbc', 'tv', 'psp', 'lenovo'];
 
 export class AppState {
   constructor() {
@@ -15,7 +15,7 @@ export class AppState {
     this.showGridlines = false;
     this.crtEnabled = false;
     this.audioEnabled = true;
-    this.activeTheme = 'night'; // 'day' | 'night' | 'cyber' | 'pastel' | 'gbc' | 'tv' | 'psp' | 'lenovo'
+    this.activeTheme = 'night';
     this.activePalette = 'night';
     this.hasCustomTheme = false;
     this.focusMode = false;
@@ -144,7 +144,6 @@ export class AppState {
         activePalette: this.activePalette,
         hasCustomTheme: this.hasCustomTheme,
         currentColor: this.currentColor,
-        symmetryMode: this.symmetryMode,
         crtEnabled: this.crtEnabled,
         audioEnabled: this.audioEnabled,
         pixels
@@ -169,13 +168,13 @@ export class AppState {
       this.gridSize = data.gridSize;
       this.lastGridResolution = [16, 32, 48].includes(data.lastGridResolution) ? data.lastGridResolution : 32;
       this.showGridlines = typeof data.showGridlines === 'boolean' ? data.showGridlines : false;
-      this.activeTheme = VALID_THEMES.includes(data.activeTheme) ? data.activeTheme : 'night';
-      this.activePalette = VALID_THEMES.includes(data.activePalette) ? data.activePalette : this.activeTheme;
+      this.activeTheme = Boolean(THEME_TITLES[data.activeTheme]) ? data.activeTheme : 'night';
+      const fallbackPalette = THEME_DEFAULT_PALETTES[this.activeTheme] || 'night';
+      this.activePalette = Boolean(PALETTES[data.activePalette]) ? data.activePalette : fallbackPalette;
       this.hasCustomTheme = Boolean(data.hasCustomTheme);
 
       const isValidHex = typeof data.currentColor === 'string' && /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(data.currentColor);
       this.currentColor = isValidHex ? data.currentColor : '#6366f1';
-      this.symmetryMode = data.symmetryMode || 'off';
       this.crtEnabled = Boolean(data.crtEnabled);
       this.audioEnabled = typeof data.audioEnabled === 'boolean' ? data.audioEnabled : true;
 

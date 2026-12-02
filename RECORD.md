@@ -12,7 +12,7 @@
 ### Interaction & Accessibility
 - Responsive tactile press illumination and interactive studio controls  
 - Unified workspace combining pixel drawing tools with live physics reactor effects (`Sand`, `Glitch`, `Ember`, `Wave`)  
-- Unified pointer and touch event handling with coalesced event sampling enabling continuous drawing across desktop and mobile displays  
+- Unified pointer event handling with coalesced event sampling enabling continuous drawing across desktop and mobile displays  
 
 ### Layout System
 - Fixed aspect-square canvas viewport nested within scalable studio and retro hardware monitor frames  
@@ -25,7 +25,7 @@
 
 ### Content Model
 - Central state container (`state.js`) managing pixel grid matrices, sparse `localStorage` auto-save state, undo history stacks, and tool parameters  
-- Preset palette and theme registry (`themes.js`) mapping color swatches, dynamic SVG favicons, Souvenir Card styles, and display frame configurations  
+- Preset palette and theme registry (`themes.js`) mapping color swatches, palette titles, dynamic SVG favicons, Souvenir Card styles, and display frame configurations  
 - Modular stroke action log recording drawn pixel coordinates, active mode context, and timestamps for time-lapse replay  
 
 ### Component & Render System
@@ -35,7 +35,7 @@
 - Exporter engine (`exporter.js`) generating formatted 2D JSON matrix arrays, scaled PNG sprites, and theme-matched Souvenir Card collectible PNGs  
 
 ### Build Pipeline
-- Bundled using Parcel for ES module compilation and asset pipeline processing, paired with Tailwind CSS Play CDN utilities  
+- Bundled using Parcel for ES module compilation and asset pipeline processing, with locally compiled Tailwind CSS utilities  
 - Production output compiled to `./dist` for static hosting  
 - `.github/workflows/deploy.yml` automates dependency resolution, Parcel building, and static deployment to GitHub Pages  
 
@@ -45,7 +45,7 @@
 
 ### Repository & Engine Setup
 - Modular project directory structure established (`src/` ES modules architecture)  
-- HTML5 Canvas rendering loop, grid coordinate translation, and pointer/touch interaction layers implemented  
+- HTML5 Canvas rendering loop, grid coordinate translation, and pointer interaction layers implemented  
 - Core drawing suite constructed: pencil, quadratic freehand smoothing, straight line algorithm, BFS flood fill, and eraser  
 
 ### Physics & Web Audio Integration
